@@ -36,6 +36,34 @@ def validate_layout_package(root, metadata, *, require_receipt=True):
         raise ValueError("layout export count or identities changed")
     if not rows and metadata.get("outcome") != "NO_QUALIFIED_OUTPUT":
         raise ValueError("empty export must report no qualified output")
+    # 跨文件一致性：导出 + 隔离 必须等于检查总数，否则是静默丢行
+    if "input_count" not in metadata:
+        raise ValueError("layout export is missing the inspected input count")
+    with (root / "quarantine.jsonl").open() as handle:
+        quarantine = [json.loads(line) for line in handle if line.strip()]
+    if len(rows) + len(quarantine) != metadata["input_count"]:
+        raise ValueError("exported and quarantined records do not cover every inspected input")
+    if len({row["id"] for row in quarantine}) != len(quarantine) or {
+        row["id"] for row in quarantine
+    } & {row["id"] for row in rows}:
+        raise ValueError("quarantine identities are duplicated or overlap the export")
+    for held in quarantine:
+        gates = held["gates"]
+        reasons = held.get("reasons") or []
+        if not reasons:
+            raise ValueError("quarantine record has no reason")
+        # reasons 可能含非 gate 的来源（如 duplicate_representative_already_selected），
+        # 只要求「凡属 gate 名的原因，其 gate 状态确实不是 pass」
+        if any(name in gates and gates[name]["status"] == "pass" for name in reasons):
+            raise ValueError("quarantine reasons do not match its own gate records")
+    # reviews.jsonl 是独立成员，必须与导出逐 id 对应
+    with (root / "reviews.jsonl").open() as handle:
+        review_rows = [json.loads(line) for line in handle if line.strip()]
+    if {row["id"] for row in review_rows} != {row["id"] for row in rows} or len(review_rows) != len(rows):
+        raise ValueError("independent review rows do not match the exported records")
+    for row in rows:
+        if any(check["status"] == "fail" for check in row["gates"].values()):
+            raise ValueError("a failed gate cannot be exported under any governance")
     sources = {source["source_id"]: source for source in json.loads((root / "sources.json").read_text())}
     filtering = json.loads((root / "filtering_config.json").read_text())
     criteria = filtering["resolved"]
