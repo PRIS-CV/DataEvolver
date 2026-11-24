@@ -2,9 +2,44 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
+from pathlib import Path
 
 from .evaluator import EvaluatorContract
 from .models import EvaluationReport, EvidenceStatus, JsonModel, MatchedTrialKey
+
+
+PATH_SUFFIXES = frozenset(
+    {".json", ".jsonl", ".png", ".jpg", ".jpeg", ".pt", ".safetensors", ".txt", ".md", ".npz", ".parquet"}
+)
+
+
+def looks_like_path(reference: str) -> bool:
+    """`evidence_refs` 里的字符串是文件路径还是 evidence id。
+
+    `catalog_rsi.py:90` 把 `evidence_refs` 当 evidence id 用
+    （`available_evidence_ids`），不是文件路径；那些标识符既非绝对路径、
+    也没有已知产物后缀，在这里会被跳过，不会被误判成缺失文件。
+    """
+    if not isinstance(reference, str) or not reference:
+        return False
+    if Path(reference).is_absolute():
+        return True
+    return Path(reference).suffix.lower() in PATH_SUFFIXES
+
+
+def unverifiable_evidence(report: EvaluationReport) -> list[str]:
+    """声称指向本地产物、但已不存在或为空的引用。"""
+    missing: list[str] = []
+    for reference in report.evidence_refs:
+        if not looks_like_path(reference):
+            continue
+        try:
+            path = Path(reference)
+            if not path.is_file() or path.stat().st_size == 0:
+                missing.append(reference)
+        except OSError:
+            missing.append(reference)
+    return missing
 
 
 class CandidateDecision(str, Enum):
@@ -48,6 +83,13 @@ class CandidateGate:
             return DecisionRecord(CandidateDecision.ABSTAIN, ("matched trial key is missing",))
         if baseline.matched_trial_key.digest() != candidate.matched_trial_key.digest():
             return DecisionRecord(CandidateDecision.ABSTAIN, ("matched trial key mismatch",))
+        for report_name, report in (("baseline", baseline), ("candidate", candidate)):
+            unverifiable = unverifiable_evidence(report)
+            if unverifiable:
+                return DecisionRecord(
+                    CandidateDecision.ABSTAIN,
+                    (f"{report_name} evidence refs are not re-verifiable: {', '.join(unverifiable)}",),
+                )
         for report_name, report in (("baseline", baseline), ("candidate", candidate)):
             unverified = [value.metric for value in report.required_evidence() if value.status is not EvidenceStatus.VERIFIED]
             if unverified:
