@@ -1,18 +1,19 @@
-"""回归保护：`CandidateGate` 必须拒绝不可复核的证据引用（C2 / H6 修复）。
+"""回归保护：`CandidateGate` 与 `can_reuse_baseline` 必须拒绝不可复核的证据引用（C2 修复）。
 
-背景：`harness/experiments.py` 的 `unverifiable_evidence()` 是 2026-11-24
-（commit `e4c9f78`，tag `kept-H6`）加的证据可复核性检查。此前
-`CandidateGate.decide()` 只查 `EvidenceStatus` 是否 `VERIFIED`，从不检查
-`evidence_refs` 指向的文件是否还在——一份引用了已删除产物的报告，
-只要 evaluator 标了 VERIFIED 就能以 `all adoption gates passed` 通过。
+背景：此前 `CandidateGate.decide()` 只查 `EvidenceStatus` 是否 `VERIFIED`，
+`can_reuse_baseline()` 也只检查缓存报告的状态和 trial key，不检查
+`evidence_refs` 指向的本地产物文件是否还在或是否为空。如果旧缓存产物已被清理
+或算子写出了空文件/错误路径，报告只要标着 VERIFIED 仍可能被复用或判为 `ADOPT_CANDIDATE`。
 
-本文件只守两件事：
-1. 路径型引用不可复核 → `ABSTAIN`（不是 ROLLBACK：问题是"无法判断"，不是"候选更差"）
-2. 非路径型引用（evidence id）不被误伤 —— `catalog_rsi.py:90` 把 `evidence_refs`
-   当 evidence id 用，一律按路径校验会打坏那条路由
+本文件覆盖三类边界：
+1. 路径型引用不可复核（不存在 / 0 字节）→ `ABSTAIN`，且不得复用该 baseline
+2. 跨平台绝对路径与相对路径（含多级后缀、3D/媒体产物后缀）均能正确识别
+3. 非路径字符串标识（裸 evidence id，见单测 mock 及上层透传）不被误判为缺失文件
 """
 
 from __future__ import annotations
+
+from pathlib import Path
 
 import pytest
 
@@ -20,6 +21,7 @@ from dataevolver.harness.evaluator import EvaluatorContract
 from dataevolver.harness.experiments import (
     CandidateDecision,
     CandidateGate,
+    can_reuse_baseline,
     looks_like_path,
     unverifiable_evidence,
 )
@@ -30,7 +32,7 @@ from dataevolver.harness.models import (
     MatchedTrialKey,
 )
 
-ROOT = __import__("pathlib").Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1]
 EVALUATOR = ROOT / "configs/harness/visual_mock_evaluator.json"
 
 
@@ -82,18 +84,29 @@ def gate() -> CandidateGate:
     [
         ("evidence-abc", False),
         ("run/001", False),
+        ("clarity_proxy:dev", False),
         ("", False),
+        ("   ", False),
         ("a/b.json", True),
         ("pairs.jsonl", True),
+        ("artifacts/pairs.json.DELETED", True),
+        ("renders/mesh.glb", True),
+        ("renders/scene.blend", True),
         ("C:/x/y.json", True),
+        ("C:/x/y.DELETED", True),
+        ("work\\artifact", True),
+        ("./artifact", True),
+        ("../artifact", True),
+        (" /abs/path/missing", True),
         ("/abs/path/report.md", True),
+        ("/abs/path/pairs.json.DELETED", True),
         ("weights.safetensors", True),
         ("SHARD.PNG", True),
         ("unknown-extension.evidenceid", False),
     ],
 )
 def test_looks_like_path_separates_paths_from_evidence_ids(reference, expected):
-    """evidence id 不能被误判成路径，否则 catalog 路由会被误伤。"""
+    """区分路径与非路径 evidence id，并在 Windows/POSIX 上保持一致。"""
     assert looks_like_path(reference) is expected
 
 
@@ -179,3 +192,32 @@ def test_missing_required_evidence_still_abstains(gate):
 
     assert record.decision is CandidateDecision.ABSTAIN
     assert "not VERIFIED" in record.reasons[0]
+
+
+# ------------------------------------------------------- can_reuse_baseline
+
+
+def test_can_reuse_baseline_rejects_deleted_evidence_ref(tmp_path):
+    """缓存 baseline 指向的产物已删除时，不得复用，应触发重算。"""
+    dead = tmp_path / "pairs.json.DELETED"
+    key = _trial_key()
+    baseline = _report(evidence_refs=(str(dead),))
+    assert can_reuse_baseline(baseline, key, key) is False
+
+
+def test_can_reuse_baseline_rejects_empty_evidence_ref(tmp_path):
+    """缓存 baseline 指向的产物为空文件时，不得复用。"""
+    empty = tmp_path / "pairs.json"
+    empty.write_bytes(b"")
+    key = _trial_key()
+    baseline = _report(evidence_refs=(str(empty),))
+    assert can_reuse_baseline(baseline, key, key) is False
+
+
+def test_can_reuse_baseline_accepts_live_evidence_ref(tmp_path):
+    """缓存 baseline 产物真实存在且非空时，正常允许复用。"""
+    live = tmp_path / "pairs.json"
+    live.write_text('{"pairs": []}', encoding="utf-8")
+    key = _trial_key()
+    baseline = _report(evidence_refs=(str(live),))
+    assert can_reuse_baseline(baseline, key, key) is True

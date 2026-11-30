@@ -8,7 +8,18 @@ from PIL import Image
 
 from .collection_spec import member_path
 from .contracts import file_sha256, payload_sha256
-from .layout_quality import check_claims, spatial_relations, valid_box, validate_annotation
+from .layout_quality import (REVIEW_CRITERIA, check_claims, spatial_relations,
+                             valid_box, validate_annotation)
+
+PROTECTED_GATES = frozenset({"privacy", "safety", "deletion", "license", "provenance"})
+REQUIRED_QUARANTINE_GATES = PROTECTED_GATES | {"origin", "integrity"}
+REQUIRED_QUALITY_GATES = frozenset({
+    "origin", "integrity", "dimensions", "boxes", "multi_subject", "spatial_relations",
+    "caption", "duplicates", "leakage", "independent_review", "calibration", *REVIEW_CRITERIA,
+})
+REQUIRED_EXPORT_GATES = PROTECTED_GATES | REQUIRED_QUALITY_GATES
+VALID_GATE_STATUSES = frozenset({"pass", "fail", "unknown"})
+NON_GATE_QUARANTINE_REASONS = frozenset({"duplicate_representative_already_selected"})
 
 
 def validate_layout_package(root, metadata, *, require_receipt=True):
@@ -30,42 +41,86 @@ def validate_layout_package(root, metadata, *, require_receipt=True):
     actual = {path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file()}
     if actual - set(members) - {"dataset.json"}:
         raise ValueError("layout export contains unindexed members")
-    with (root / "manifest.jsonl").open() as handle:
+    with (root / "manifest.jsonl").open(encoding="utf-8") as handle:
         rows = [json.loads(line) for line in handle if line.strip()]
     if len(rows) != metadata["count"] or len({row["id"] for row in rows}) != len(rows):
         raise ValueError("layout export count or identities changed")
     if not rows and metadata.get("outcome") != "NO_QUALIFIED_OUTPUT":
         raise ValueError("empty export must report no qualified output")
-    # 跨文件一致性：导出 + 隔离 必须等于检查总数，否则是静默丢行
+    # 跨文件一致性：导出 + 隔离 必须等于检查总数，防止导出代码静默丢行
     if "input_count" not in metadata:
         raise ValueError("layout export is missing the inspected input count")
-    with (root / "quarantine.jsonl").open() as handle:
+    input_count = metadata["input_count"]
+    if type(input_count) is not int or input_count < 0:
+        raise ValueError("layout export input_count must be a non-negative integer")
+    with (root / "quarantine.jsonl").open(encoding="utf-8") as handle:
         quarantine = [json.loads(line) for line in handle if line.strip()]
-    if len(rows) + len(quarantine) != metadata["input_count"]:
+    if any(not isinstance(held, dict) or not isinstance(held.get("id"), str) or not held["id"] for held in quarantine):
+        raise ValueError("quarantine record is missing identity")
+    if len(rows) + len(quarantine) != input_count:
         raise ValueError("exported and quarantined records do not cover every inspected input")
     if len({row["id"] for row in quarantine}) != len(quarantine) or {
         row["id"] for row in quarantine
     } & {row["id"] for row in rows}:
         raise ValueError("quarantine identities are duplicated or overlap the export")
     for held in quarantine:
-        gates = held["gates"]
-        reasons = held.get("reasons") or []
-        if not reasons:
+        gates = held.get("gates")
+        if not isinstance(gates, dict) or not REQUIRED_QUARANTINE_GATES.issubset(gates):
+            raise ValueError("quarantine record is missing gate records")
+        if any(
+            not isinstance(check, dict)
+            or not isinstance(check.get("status"), str)
+            or check["status"] not in VALID_GATE_STATUSES
+            for check in gates.values()
+        ):
+            raise ValueError("quarantine record has invalid gate status")
+        reasons = held.get("reasons")
+        if not isinstance(reasons, list) or not reasons or any(not isinstance(name, str) or not name for name in reasons):
             raise ValueError("quarantine record has no reason")
-        # reasons 可能含非 gate 的来源（如 duplicate_representative_already_selected），
-        # 只要求「凡属 gate 名的原因，其 gate 状态确实不是 pass」
-        if any(name in gates and gates[name]["status"] == "pass" for name in reasons):
+        # 双向校验：非 gate 原因仅限白名单（且仅在存在导出代表时允许重复原因），
+        # 所有 fail 与非保护门 unknown 必须且仅能与 gate 类原因一一对应
+        expected_gate_reasons = {
+            name for name, check in gates.items()
+            if check["status"] == "fail" or (name not in PROTECTED_GATES and check["status"] == "unknown")
+        }
+        reason_set = set(reasons)
+        if (not reason_set.issubset(NON_GATE_QUARANTINE_REASONS | expected_gate_reasons)
+                or (reason_set - NON_GATE_QUARANTINE_REASONS) != expected_gate_reasons
+                or ("duplicate_representative_already_selected" in reason_set and not rows)):
             raise ValueError("quarantine reasons do not match its own gate records")
-    # reviews.jsonl 是独立成员，必须与导出逐 id 对应
-    with (root / "reviews.jsonl").open() as handle:
+    # reviews.jsonl 是独立成员，必须与导出逐 id 且逐内容一致
+    with (root / "reviews.jsonl").open(encoding="utf-8") as handle:
         review_rows = [json.loads(line) for line in handle if line.strip()]
-    if {row["id"] for row in review_rows} != {row["id"] for row in rows} or len(review_rows) != len(rows):
+    if (len(review_rows) != len(rows)
+            or any(
+                not isinstance(item, dict)
+                or not isinstance(item.get("id"), str) or not item["id"]
+                or not isinstance(item.get("reviews"), list)
+                for item in review_rows
+            )):
+        raise ValueError("independent review rows do not match the exported records")
+    reviews_by_id = {item["id"]: item["reviews"] for item in review_rows}
+    if len(reviews_by_id) != len(rows) or any(
+        row["id"] not in reviews_by_id or reviews_by_id[row["id"]] != row.get("reviews")
+        for row in rows
+    ):
         raise ValueError("independent review rows do not match the exported records")
     for row in rows:
-        if any(check["status"] == "fail" for check in row["gates"].values()):
-            raise ValueError("a failed gate cannot be exported under any governance")
-    sources = {source["source_id"]: source for source in json.loads((root / "sources.json").read_text())}
-    filtering = json.loads((root / "filtering_config.json").read_text())
+        gates = row.get("gates")
+        if not isinstance(gates, dict) or not REQUIRED_EXPORT_GATES.issubset(gates):
+            raise ValueError("exported record is missing required gate records")
+        for name, check in gates.items():
+            status = check.get("status") if isinstance(check, dict) else None
+            if not isinstance(status, str) or status not in VALID_GATE_STATUSES:
+                raise ValueError("exported record has invalid gate status")
+            if status == "fail":
+                raise ValueError("a failed gate cannot be exported under any governance")
+            if name not in PROTECTED_GATES and status != "pass":
+                raise ValueError("a non-protected gate must pass before export")
+    sources = {source["source_id"]: source for source in json.loads((root / "sources.json").read_text(encoding="utf-8"))}
+    if any(not isinstance(held.get("source_id"), str) or held["source_id"] not in sources for held in quarantine):
+        raise ValueError("quarantine source provenance binding changed")
+    filtering = json.loads((root / "filtering_config.json").read_text(encoding="utf-8"))
     criteria = filtering["resolved"]
     duplicate_groups, related_groups = set(), {}
     for row in rows:
@@ -133,12 +188,13 @@ def validate_layout_package(root, metadata, *, require_receipt=True):
             for item in value:
                 check_references(item)
     check_references(rows)
-    check_references(json.loads((root / "filtering_config.json").read_text()))
+    check_references(quarantine)
+    check_references(filtering)
     if require_receipt:
         name = metadata["loader_receipt"]
         if name not in members:
             raise ValueError("independent loader receipt is missing")
-        receipt = json.loads((root / name).read_text())
+        receipt = json.loads((root / name).read_text(encoding="utf-8"))
         if (receipt.get("independent_loader_verified") is not True or receipt["count"] != len(rows)
                 or receipt["manifest_sha256"] != members["manifest.jsonl"]
                 or receipt["members_hash"] != payload_sha256({key: value for key, value in members.items() if key != name})):
@@ -148,4 +204,4 @@ def validate_layout_package(root, metadata, *, require_receipt=True):
 
 def load_layout_export(root):
     root = Path(root).resolve()
-    return validate_layout_package(root, json.loads((root / "dataset.json").read_text()))
+    return validate_layout_package(root, json.loads((root / "dataset.json").read_text(encoding="utf-8")))
