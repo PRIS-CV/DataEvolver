@@ -326,7 +326,9 @@ def export(ctx):
     governance = "mock_verified" if ctx.graph.mode == "fixture" else (
         "training_candidate" if exported and all(row["governance"] == "training_candidate" for row in exported)
         else "technical_candidate_pending_independent_review")
-    metadata = {"schema_version": "dataevolver.curated_images.v2", "count": len(exported), "members": dict(members),
+    metadata = {"schema_version": "dataevolver.curated_images.v2", "count": len(exported),
+                # input_count 让独立校验器能发现「导出 + 隔离 != 检查总数」的静默丢行
+                "input_count": index["count"], "members": dict(members),
                 "governance": governance, "evidence_level": index["evidence_level"], "policy_hash": ctx.policy.compute_hash(),
                 "outcome": "QUALIFIED_OUTPUT" if exported else "NO_QUALIFIED_OUTPUT", "loader_receipt": "loader_validation.json"}
     output_root = ctx.graph.dataset_root / ctx.prefix / "export"
