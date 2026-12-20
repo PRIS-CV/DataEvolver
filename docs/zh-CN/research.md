@@ -1,28 +1,10 @@
-# 研究、数据集与项目沿革
+# 研究先验、数据集与项目沿革
 
 [首页](../../README_zh.md) · [文档目录](../../README_zh.md#文档导航) · [English](../en/research.md)
 
-本页保留论文结果、历史数据集和早期流程图。它们不代表当前基础版本完成了新的运行验收。
+本页整理 Stage0 研究先验工具、历史数据集说明和早期流程图。这些历史材料不代表当前 Harness 基础版本完成了新的运行验收。
 
 除明确要求切换目录的步骤外，命令示例均从仓库根目录执行。
-
-## DataRSI 研究更新
-
-**已投稿至 ICASSP 2027。** DataRSI 连接数据修订循环与模型准入循环。VLM 检查提供缺陷证据，已注册的策略在预算内修复，确定性样本合同决定训练样本准入。候选模型更新须通过目标效用与受保护区域的回归检查。
-
-![DataRSI 方法：数据修订、失败到数据反馈与模型准入](../../apps/project-page/frontend/images/paper/datarsi-method.jpg)
-
-论文比较 Uniform-72 与 Targeted-72，**每组使用 72 次请求**，训练设置和候选池相同，种子为 **42、43、44**。评测采用 **288 对开发样本，分辨率为 1024 × 1024**。Weak-4 是诊断出的四个相机控制单元。下表为三个种子的均值 ± 标准差。
-
-| 指标 | Uniform-72 | Targeted-72 |
-|---|---|---|
-| Weak-4 旋转误差（°）↓ | 50.45 ± 2.15 | 35.50 ± 3.23 |
-| Weak-4 PSNR（dB）↑ | 13.88 ± 0.07 | 14.43 ± 0.09 |
-| 整体 LPIPS ↓ | 0.2058 ± 0.0028 | 0.2014 ± 0.0030 |
-
-相对 Uniform，非 Weak-4 区域旋转误差增加 **2.370 ± 0.046°**，整体旋转误差增加 **0.205 ± 0.125°**。相机准入回放将三个定向候选与冻结的基准模型比较，均返回 `Promote`。物体移动案例虽然 18 个样本全部准入、目标效用达到要求，但受保护空间单元出现回退，因此返回 `Rollback`。
-
-这些结果覆盖**一次预算内的修订**。论文尚未证明多轮递归改进。另一组历史 DataRSI-Bench 评测采用 384 对样本、512 × 512 分辨率；下文的原始 DataEvolver-Rotate 数据集包含 350 对训练样本。几组评测各有适用范围。修复图与历史检查点对比图见[网页结果区](https://pris-cv.github.io/DataEvolver/#results)。以上数字来自论文稿件，本页不报告新增实验。
 
 ## 可复现 Research Prior 工作流
 
@@ -91,9 +73,8 @@ instruction = row["instruction"]  # 例如："将物体顺时针旋转 45 度"
 
 ## 项目沿革与展示
 
-[项目网站](https://pris-cv.github.io/DataEvolver/)保留了渲染示例、研究材料和修复轨迹。
-首份 [DataEvolver 技术报告](https://arxiv.org/abs/2605.01789)描述较早版本；
-[DataRSI](https://github.com/PRIS-CV/DataRSI) 是后续研究仓库，关系说明见[项目与论文指南（英文参考）](../DATARSI_RELATION.md)。
+[项目网站](https://pris-cv.github.io/DataEvolver/)保留了渲染示例、工作流材料和修复轨迹。
+[DataEvolver 技术报告](https://arxiv.org/abs/2605.01789)记录了项目的早期版本。
 
 **历史展示：早期 VLM 渲染/审查流程。** 保留旧 README 插图，用于介绍项目来源。
 当前 Harness 架构见[流水线概览](../../README_zh.md#流水线概览)。
@@ -112,7 +93,7 @@ instruction = row["instruction"]  # 例如："将物体顺时针旋转 45 度"
 
 ### 修复轨迹与对比范围
 
-[项目网站](https://pris-cv.github.io/DataEvolver/)展示工程路线、研究图示和渲染画廊。
+[项目网站](https://pris-cv.github.io/DataEvolver/)展示工程路线、工作流示意和渲染画廊。
 [修复轨迹页](https://pris-cv.github.io/DataEvolver/traces/?lang=zh)保留接地与瓶子计数的历史案例，
 包括退化和未解决结果。单独的 Qwen/FLUX 对比使用不同生成器；这些材料不能证明连续改进过程或新增训练收益。
 
@@ -125,7 +106,7 @@ instruction = row["instruction"]  # 例如："将物体顺时针旋转 45 度"
 
 ## 引用
 
-下方条目引用的是**第一版 arXiv DataEvolver 技术报告**。DataRSI 是后续投稿论文，发布与引用信息请查阅其[论文仓库](https://github.com/PRIS-CV/DataRSI)。
+下方条目引用的是 **arXiv 上的 DataEvolver 技术报告**。
 
 ```bibtex
 @misc{zhang2026dataevolverletdatabuild,

@@ -1,28 +1,10 @@
-# Research, datasets and project history
+# Research priors, datasets and project history
 
 [Home](../../README.md) · [Documentation index](../../README.md#documentation) · [简体中文](../zh-CN/research.md)
 
-This guide preserves the manuscript results, historical datasets and earlier workflow illustrations. They do not establish new runtime validation of the current base.
+This guide covers the Stage0 research-prior workflow, historical dataset notes and earlier workflow illustrations. Historical materials do not establish new runtime validation of the current Harness base.
 
 Run command examples from the repository root unless a step changes directory.
-
-## DataRSI research update
-
-**Submitted to ICASSP 2027.** DataRSI connects a data revision loop with a model admission loop. VLM inspection supplies defect evidence, a registered policy applies bounded repairs, and deterministic sample contracts admit training pairs. Candidate model updates face target-utility and protected-region regression checks.
-
-![DataRSI method: data revision, failure-to-data feedback and model admission](../../apps/project-page/frontend/images/paper/datarsi-method.jpg)
-
-The manuscript compares Uniform-72 and Targeted-72 with **72 requests per arm**, the same candidate pool and training setup, and seeds **42, 43 and 44**. Evaluation uses **288 development pairs at 1024 × 1024**. Weak-4 denotes the four diagnosed camera-control cells. Values below are mean ± standard deviation across the three seeds.
-
-| Metric | Uniform-72 | Targeted-72 |
-|---|---|---|
-| Weak-4 rotation error (°) ↓ | 50.45 ± 2.15 | 35.50 ± 3.23 |
-| Weak-4 PSNR (dB) ↑ | 13.88 ± 0.07 | 14.43 ± 0.09 |
-| Overall LPIPS ↓ | 0.2058 ± 0.0028 | 0.2014 ± 0.0030 |
-
-Relative to Uniform, non-Weak-4 rotation error increases by **2.370 ± 0.046°**, and overall rotation error by **0.205 ± 0.125°**. Camera admission replay returns `Promote` for three targeted candidates against the frozen champion. The object-relocation case returns `Rollback` because protected spatial cells regress, despite all 18 samples being admitted and target utility passing.
-
-These results cover **one bounded revision**, not repeated recursive improvement. The separate historical DataRSI-Bench comparison uses 384 pairs at 512 × 512; the original DataEvolver-Rotate dataset below contains 350 training pairs. These evaluations have different scopes. See the [website results section](https://pris-cv.github.io/DataEvolver/#results) for the repair and checkpoint figures. The numbers here are manuscript-reported results, not a new experiment run.
 
 ## Reproducible Research Prior Workflow
 
@@ -96,10 +78,9 @@ instruction = row["instruction"]  # e.g., "Rotate the object 45 degrees clockwis
 ## Project history and visuals
 
 The [project website](https://pris-cv.github.io/DataEvolver/) retains rendering
-examples, research materials and repair traces. The first
+examples, workflow materials and repair traces. The
 [DataEvolver technical report](https://arxiv.org/abs/2605.01789) describes an earlier
-revision; [DataRSI](https://github.com/PRIS-CV/DataRSI) is the subsequent research
-repository. See the [project/publication guide](../DATARSI_RELATION.md).
+stage of the project.
 
 **Historical showcase — the earlier VLM render/review workflow.** This original
 README illustration documents the project's origins. The
@@ -121,7 +102,7 @@ Blender/UE5 interfaces.
 ### Repair traces and comparison limits
 
 The [project website](https://pris-cv.github.io/DataEvolver/) presents engineering
-routes, research figures and a rendering gallery. Its
+routes, workflow diagrams and a rendering gallery. Its
 [trace page](https://pris-cv.github.io/DataEvolver/traces/?lang=en) retains historical
 ground-contact and bottle-count repairs, including regressions and unresolved
 outcomes. The separate Qwen/FLUX comparison uses different generators; these
@@ -138,7 +119,7 @@ historical workflow; they do not prescribe a second Controller.
 
 ## Citation
 
-This entry cites the **first DataEvolver technical report on arXiv**. DataRSI is a subsequent submission; consult its [research repository](https://github.com/PRIS-CV/DataRSI) for release and citation updates.
+This entry cites the **DataEvolver technical report on arXiv**.
 
 ```bibtex
 @misc{zhang2026dataevolverletdatabuild,

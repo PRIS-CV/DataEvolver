@@ -5,13 +5,13 @@
 <h1 align="center">DataEvolver</h1>
 
 <p align="center">
-  <strong>Automated, self-evolving image and 3D data synthesis for multimodal large language model training.</strong><br/>
-  Guide generation, evaluation and data revision with training objectives.
+  <strong>A general-purpose execution Harness for automated image and 3D data synthesis, curation and revision.</strong><br/>
+  Connect data workflows, replaceable model interfaces and native tools under one durable Controller.
 </p>
 
 <p align="center">
   <a href="https://pris-cv.github.io/DataEvolver/"><img src="https://img.shields.io/badge/Website-Project%20Page-1f6feb?logo=githubpages&logoColor=white" alt="Project website"/></a>
-  <a href="https://arxiv.org/abs/2605.01789"><img src="https://img.shields.io/badge/arXiv-Technical%20Report-b31b1b?logo=arxiv&logoColor=white" alt="First technical report"/></a>
+  <a href="https://arxiv.org/abs/2605.01789"><img src="https://img.shields.io/badge/arXiv-Technical%20Report-b31b1b?logo=arxiv&logoColor=white" alt="Technical report"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-green" alt="License: Apache-2.0"/></a>
 </p>
 
@@ -21,27 +21,25 @@
   <a href="docs/en/quick-start.md">Quick start</a>
 </p>
 
-DataEvolver organizes image and 3D data synthesis and revision around multimodal
-large language model training objectives. Its Harness connects data processing,
-model interfaces and native tools. An external agent prepares plans and code; the Controller
-manages campaign state, execution records and recovery. Deployment choices live
-in private profiles.
+DataEvolver is a general-purpose Harness for building, curating and revising
+image and 3D datasets. It connects data processing steps, model interfaces and
+native tools behind explicit contracts. An external agent prepares plans and
+worker code; the Controller manages campaign state, budgets, execution records
+and recovery. Deployment choices and model bindings live in private profiles.
 
 ![DataEvolver historical project poster](apps/project-page/frontend/images/showcase-poster.png)
 
 *The original project poster presents the earlier rendering and review design.*
 
-## DataEvolver and DataRSI
+## Repository Scope
 
-**DataEvolver is the engineering project; DataRSI is its subsequent research work.**
-This repository provides a base for developers to fork and extend.
-The first [technical report](https://arxiv.org/abs/2605.01789) describes the earlier
-goal-driven agents. [DataRSI](https://github.com/PRIS-CV/DataRSI), *A 3D Data Harness
-for Failure-to-Data Evolution*, studies bounded data revision and model admission.
-
-The previous VLM dual loop remains on the
+This repository maintains a portable, general-purpose Harness base for developers
+to configure, fork and extend. The earlier
+[technical report](https://arxiv.org/abs/2605.01789) documents the initial
+goal-driven loop-agent concept, and the previous VLM dual loop remains on the
 [legacy branch](https://github.com/PRIS-CV/DataEvolver/tree/codex/legacy-vlm-dual-loop).
-See [research and project history](docs/en/research.md) for results and provenance.
+See [research priors and project history](docs/en/research.md) for historical
+dataset notes and earlier workflow visuals.
 
 ## Why DataEvolver?
 
@@ -89,7 +87,7 @@ The diagram uses the default [arch-diagram](https://github.com/bassnova42/arch-d
 ## Project Page trace showcase
 
 The [project website](https://pris-cv.github.io/DataEvolver/) presents rendering
-examples, research figures and a gallery.
+examples, workflow diagrams and a gallery.
 The [trace archive](https://pris-cv.github.io/DataEvolver/traces/?lang=en) retains
 historical ground-contact and bottle-count repairs, including regressions and
 unresolved cases. These examples do not establish new training gains.
@@ -98,16 +96,6 @@ unresolved cases. These examples do not establish new training gains.
 
 [Earlier scene routes and visuals](docs/en/research.md#project-history-and-visuals) ·
 [Run the website locally](docs/en/deployment.md#project-website-deployment)
-
-## DataRSI research update
-
-DataRSI connects data revision with model admission under declared budgets and
-regression checks. Its reported study covers one bounded revision.
-
-![DataRSI method: data revision, failure-to-data feedback and model admission](apps/project-page/frontend/images/paper/datarsi-method.jpg)
-
-[Manuscript results and limitations](docs/en/research.md#datarsi-research-update) ·
-[Research repository](https://github.com/PRIS-CV/DataRSI)
 
 ## DataEvolver-Rotate
 
@@ -148,7 +136,7 @@ The launcher and UI live in `apps/workbench/`; the core lives in `src/dataevolve
 | Plan, execute or recover a task | [Harness lifecycle](docs/en/harness.md) | Compile, create, step, inspect, pause, resume and receipts. |
 | Work through Codex or another agent | [Agent integration](docs/en/agents.md) | Outer agents, internal planner providers and optional Claude Code setup. |
 | Fork and extend the code | [Development and extension](docs/en/development.md) | Directory map, operators, workflows, evaluation, action space and migration. |
-| Read the research and datasets | [Research and project history](docs/en/research.md) | Results, research priors, Rotate, historical visuals and citations. |
+| Read research priors and historical notes | [Research priors and project history](docs/en/research.md) | Research-prior tooling, Rotate dataset, historical visuals and citation. |
 
 Each guide has a Chinese counterpart and links back to this index.
 Source-level API references remain under [docs/](docs/).
@@ -172,8 +160,7 @@ tracked in the [development guide](docs/en/development.md#roadmap).
 
 ## Citation
 
-Use the [BibTeX entry for the first DataEvolver technical report](docs/en/research.md#citation).
-For DataRSI releases and citations, consult its [research repository](https://github.com/PRIS-CV/DataRSI).
+Use the [BibTeX entry for the DataEvolver technical report](docs/en/research.md#citation).
 
 ## License
 

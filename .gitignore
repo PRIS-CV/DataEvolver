@@ -108,11 +108,6 @@ skills/
 .dataevolver/
 external/
 
-# Paper figures published with the project page
-!/apps/project-page/frontend/images/paper/datarsi-method.jpg
-!/apps/project-page/frontend/images/paper/datarsi-occlusion-repair.png
-!/apps/project-page/frontend/images/paper/datarsi-qualitative.png
-
 # Public framework documentation and contract fixtures.
 !/docs/
 !/docs/**

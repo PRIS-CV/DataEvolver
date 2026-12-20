@@ -5,13 +5,13 @@
 <h1 align="center">DataEvolver</h1>
 
 <p align="center">
-  <strong>面向训练目标的多模态大模型图像与 3D 数据自动化自进化合成系统。</strong><br/>
-  以训练目标组织生成、评价与数据修订。
+  <strong>面向图像与 3D 数据合成、清洗与修订的通用工具 Harness。</strong><br/>
+  用统一的 Controller 衔接数据流水线、可替换模型接口和原生工具。
 </p>
 
 <p align="center">
   <a href="https://pris-cv.github.io/DataEvolver/"><img src="https://img.shields.io/badge/Website-Project%20Page-1f6feb?logo=githubpages&logoColor=white" alt="项目网站"/></a>
-  <a href="https://arxiv.org/abs/2605.01789"><img src="https://img.shields.io/badge/arXiv-Technical%20Report-b31b1b?logo=arxiv&logoColor=white" alt="首份技术报告"/></a>
+  <a href="https://arxiv.org/abs/2605.01789"><img src="https://img.shields.io/badge/arXiv-Technical%20Report-b31b1b?logo=arxiv&logoColor=white" alt="技术报告"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-green" alt="许可证：Apache-2.0"/></a>
 </p>
 
@@ -21,25 +21,21 @@
   <a href="docs/zh-CN/quick-start.md">快速开始</a>
 </p>
 
-DataEvolver 围绕多模态大模型的训练目标组织图像与 3D 数据合成和修订。
-Harness 连接数据处理、模型接口和原生工具。
-外层 Agent 准备计划与代码，Controller 管理 Campaign 状态、执行记录和恢复。
-部署选择放在私有配置中。
+DataEvolver 是一个用于构建、清洗和修订图像与 3D 数据的通用工具 Harness。
+它通过明确契约连接数据处理步骤、模型接口和原生工具。
+外层 Agent 准备计划与代码，Controller 统一管理 Campaign 状态、预算、执行记录和恢复。
+部署选择和模型绑定放在私有配置中。
 
 ![DataEvolver 历史项目海报](apps/project-page/frontend/images/showcase-poster.png)
 
 *原版项目海报展示早期渲染与审查设计。*
 
-## DataEvolver 与 DataRSI
+## 仓库定位
 
-**DataEvolver 是工程项目，DataRSI 是后续研究工作。**
-本仓库提供可供开发者 fork 并继续扩展的基础版本。
-首份[技术报告](https://arxiv.org/abs/2605.01789)介绍早期目标驱动 Agent。
-[DataRSI](https://github.com/PRIS-CV/DataRSI) 的标题是
-*A 3D Data Harness for Failure-to-Data Evolution*，研究预算内的数据修订与模型准入。
-
-早期 VLM 双循环保留在[历史分支](https://github.com/PRIS-CV/DataEvolver/tree/codex/legacy-vlm-dual-loop)。
-研究结果和版本范围见[研究与项目沿革](docs/zh-CN/research.md)。
+本仓库维护可迁移、可扩展的 DataEvolver 通用 Harness 基础版本，供开发者直接配置、fork 或二次开发。
+早期[技术报告](https://arxiv.org/abs/2605.01789)介绍了最初的目标驱动循环思路，
+旧版 VLM 双循环保留在[历史分支](https://github.com/PRIS-CV/DataEvolver/tree/codex/legacy-vlm-dual-loop)。
+历史数据集说明和早期流程图见[研究先验与项目沿革](docs/zh-CN/research.md)。
 
 ## 为什么是 DataEvolver？
 
@@ -82,7 +78,7 @@ Controller 调度执行、核对证据，并记录 Campaign 状态转换。
 
 ## 项目网页与修复轨迹
 
-[项目网站](https://pris-cv.github.io/DataEvolver/)展示渲染案例、研究图示和画廊。
+[项目网站](https://pris-cv.github.io/DataEvolver/)展示渲染案例、工作流示意和画廊。
 [修复轨迹归档](https://pris-cv.github.io/DataEvolver/traces/?lang=zh)保留接地与瓶子计数的历史案例，
 包括退化和未解决结果。这些案例不能证明新增训练收益。
 
@@ -90,16 +86,6 @@ Controller 调度执行、核对证据，并记录 Campaign 状态转换。
 
 [早期场景路线与图示](docs/zh-CN/research.md#项目沿革与展示) ·
 [本地启动网站](docs/zh-CN/deployment.md#项目网站部署)
-
-## DataRSI 研究更新
-
-DataRSI 在声明的预算和回归检查下连接数据修订与模型准入。
-论文报告的研究覆盖一次预算内修订。
-
-![DataRSI 方法：数据修订、失败到数据反馈与模型准入](apps/project-page/frontend/images/paper/datarsi-method.jpg)
-
-[论文结果与适用范围](docs/zh-CN/research.md#datarsi-研究更新) ·
-[研究仓库](https://github.com/PRIS-CV/DataRSI)
 
 ## DataEvolver-Rotate
 
@@ -138,7 +124,7 @@ DataRSI 在声明的预算和回归检查下连接数据修订与模型准入。
 | 计划、执行或恢复任务 | [Harness 生命周期](docs/zh-CN/harness.md) | 编译、创建、推进、查看、暂停、恢复和回执。 |
 | 通过 Codex 或其他 Agent 工作 | [Agent 接入](docs/zh-CN/agents.md) | 外层 Agent、内部规划 Provider 和可选 Claude Code 配置。 |
 | Fork 并继续开发 | [开发与扩展](docs/zh-CN/development.md) | 目录职责、算子、工作流、评价策略、操作空间和迁移。 |
-| 查看研究与数据集 | [研究与项目沿革](docs/zh-CN/research.md) | 研究结果、研究先验、Rotate、历史图示和引用。 |
+| 查看研究先验与历史说明 | [研究先验与项目沿革](docs/zh-CN/research.md) | 研究先验工具、Rotate 数据集、历史图示和引用。 |
 
 每篇指南均提供英文版，并可返回本目录。
 既有源码契约参考资料继续保留在 `docs/` 中。
@@ -160,8 +146,7 @@ DataRSI 在声明的预算和回归检查下连接数据修订与模型准入。
 
 ## 引用
 
-首份 DataEvolver 技术报告的 [BibTeX 条目](docs/zh-CN/research.md#引用)保留在研究指南中。
-DataRSI 的发布与引用信息见其[研究仓库](https://github.com/PRIS-CV/DataRSI)。
+DataEvolver 技术报告的 [BibTeX 条目](docs/zh-CN/research.md#引用)保留在文档中。
 
 ## 许可证
 

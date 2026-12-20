@@ -19,15 +19,15 @@ test('both homepages publish every referenced asset and resolve local section li
         if (!path.endsWith('/')) assert.ok(publicAsset(path), `${path} survives the build filter`);
       }
     }
-    for (const name of ['datarsi-method.jpg', 'datarsi-occlusion-repair.png', 'datarsi-qualitative.png']) {
-      assert.ok(html.includes(`images/paper/${name}`));
-    }
-    for (const id of ['publications', 'pipeline', 'research', 'worldmodel', 'evolution', 'results', 'gallery', 'dataset', 'start', 'citation', 'recognition']) {
+    for (const id of ['pipeline', 'research', 'worldmodel', 'evolution', 'dataset', 'gallery', 'start', 'citation', 'recognition']) {
       assert.ok(ids.includes(id), `${file}: keeps ${id}`);
     }
-    assert.match(html, /ICASSP 2027/);
-    assert.match(html, /2\.370 ± 0\.046°/);
-    assert.match(html, /Rollback/);
+    for (const removed of ['publications', 'results']) {
+      assert.ok(!ids.includes(removed), `${file}: omits ${removed}`);
+    }
+    for (const pattern of [/DataRSI/i, /ICASSP 2027/i, /Uniform-72/i, /Targeted-72/i, /images\/paper\/datarsi-/i]) {
+      assert.doesNotMatch(html, pattern, `${file}: omits ${pattern}`);
+    }
     for (const [, script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new vm.Script(script);
   }
   new vm.Script(await readFile(resolve(root, 'frontend/homepage.js'), 'utf8'));
@@ -36,7 +36,7 @@ test('both homepages publish every referenced asset and resolve local section li
 test('reading position ignores the Trace route and advances between local sections', async () => {
   const source = await readFile(resolve(root, 'frontend/homepage.js'), 'utf8');
   const code = source.slice(source.indexOf('var sectionLinks ='), source.indexOf('var progress ='));
-  const names = ['publications', 'pipeline', 'research', 'evolution', 'results', 'gallery', 'start'];
+  const names = ['pipeline', 'research', 'worldmodel', 'evolution', 'dataset', 'gallery', 'start'];
   const links = names.map(id => ({
     attrs: { href: '#' + id },
     getAttribute(key) { return this.attrs[key]; },
@@ -63,10 +63,10 @@ test('reading position ignores the Trace route and advances between local sectio
   assert.deepEqual(current(), []);
   sections[0].top = 64;
   observe();
-  assert.deepEqual(current(), ['#publications']);
+  assert.deepEqual(current(), ['#pipeline']);
   sections[1].top = 64;
   observe();
-  assert.deepEqual(current(), ['#pipeline']);
+  assert.deepEqual(current(), ['#research']);
   sections.forEach(section => { section.top = -100; });
   observe();
   assert.deepEqual(current(), ['#start']);
