@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataEvolver — Conference Project Poster (A0/A1 Landscape)</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@page {
+  size: 1680px 1188px;
+  margin: 0;
+}
+
+:root {
+  --canvas: #ffffff;
+  --panel: #faf8f3;
+  --panel-alt: #f4f0e6;
+  --dark: #181715;
+  --dark-2: #24221f;
+  --ink: #141413;
+  --ink-2: #3b3a36;
+  --ink-3: #68665f;
+  --line: #ded7ca;
+  --line-strong: #c8bfb0;
+  --accent: #c15f3c;
+  --accent-bright: #d97757;
+  --accent-soft: #f7ece6;
+  --teal: #2f7a6f;
+  --teal-soft: #e9f2f0;
+  --ok: #2f6f40;
+  --ok-soft: #e8f4eb;
+  --err: #ae3b3b;
+  --err-soft: #fbeaea;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  background: #e9e4da;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Browser toolbar (hidden in print & screenshot-clean mode) */
+.poster-toolbar {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  z-index: 100;
+  display: flex;
+  gap: 8px;
+  background: rgba(24, 23, 21, 0.92);
+  padding: 6px 10px;
+  border-radius: 6px;
+  backdrop-filter: blur(8px);
+}
+.poster-toolbar a,
+.poster-toolbar button {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #faf9f5;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.18);
+  padding: 5px 10px;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.poster-toolbar button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+body.render-mode {
+  background: #ffffff;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+body.render-mode .poster-toolbar { display: none !important; }
+body.render-mode .poster-stage { padding: 0; }
+body.render-mode .paper-poster { box-shadow: none; }
+
+.poster-stage {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Fixed A0/A1 Landscape Academic Poster Canvas (1680 x 1188, ratio sqrt(2):1) */
+.paper-poster {
+  width: 1680px;
+  height: 1188px;
+  background: var(--canvas);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 72px rgba(20, 20, 19, 0.18);
+}
+
+/* ===== Header Band ===== */
+.poster-header {
+  background: var(--dark);
+  color: #faf9f5;
+  padding: 15px 26px 13px;
+  border-bottom: 4px solid var(--accent-bright);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 22px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.hdr-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+.hdr-mark {
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  border: 2px solid rgba(250, 249, 245, 0.2);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.hdr-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.venue-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 9px;
+  border-radius: 3px;
+  background: rgba(250, 249, 245, 0.10);
+  color: #e8e3d9;
+  border: 1px solid rgba(250, 249, 245, 0.18);
+}
+.venue-pill.coral {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.poster-title {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: #faf9f5;
+}
+.poster-authors {
+  margin-top: 7px;
+  font-size: 13.2px;
+  font-weight: 500;
+  color: #ebe7de;
+  line-height: 1.35;
+}
+.poster-authors sup { color: var(--accent-bright); font-family: var(--font-mono); font-size: 0.72em; }
+.poster-affils {
+  margin-top: 3px;
+  font-size: 11.4px;
+  color: #a9a59b;
+}
+
+.hdr-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.logo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  align-items: flex-end;
+}
+.logo-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+.logo-pills img {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+.logo-divider {
+  width: 1px;
+  height: 24px;
+  background: #ded7ca;
+}
+.hdr-url {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #d9d4c9;
+  letter-spacing: 0.01em;
+}
+.qr-card {
+  background: #ffffff;
+  padding: 5px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.qr-card img {
+  width: 82px;
+  height: 82px;
+  display: block;
+}
+.qr-card span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ===== 3-Column Poster Body ===== */
+.poster-body {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 16px 12px;
+  display: grid;
+  grid-template-columns: 494px 646px 484px;
+  gap: 12px;
+  background: var(--canvas);
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+/* ===== Poster Section Cards ===== */
+.sec {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.sec.grow { flex: 1; min-height: 0; justify-content: space-between; }
+.sec.white { background: #ffffff; }
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--line);
+}
+.sec-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  background: var(--ink);
+  color: #faf9f5;
+  border-radius: 2px;
+}
+.sec-num.coral { background: var(--accent); }
+.sec-num.teal { background: var(--teal); }
+.sec-title {
+  font-family: var(--font-sans);
+  font-size: 14.8px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.sec-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ===== Typography Helpers ===== */
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.lead-quote {
+  background: var(--accent-soft);
+  border-left: 3.5px solid var(--accent);
+  padding: 8px 11px;
+  font-size: 12.2px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.bullet-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.44;
+  color: var(--ink-2);
+}
+.bullet-list li {
+  padding-left: 13px;
+  position: relative;
+}
+.bullet-list li::before {
+  content: '■';
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-size: 7px;
+  color: var(--accent);
+}
+.bullet-list strong { color: var(--ink); }
+
+/* 4-KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.kpi-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 9px 11px;
+}
+.kpi-val {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.kpi-val.coral { color: var(--accent); }
+.kpi-val.ok { color: var(--ok); }
+.kpi-val.err { color: var(--err); }
+.kpi-lbl {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-top: 4px;
+}
+.kpi-sub {
+  font-size: 11px;
+  color: var(--ink-2);
+  margin-top: 2px;
+  line-height: 1.32;
+}
+
+/* ===== Repair Visual Rows (Col 1) ===== */
+.sub-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.sub-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.sub-badge.coral { background: var(--accent-soft); color: var(--accent); }
+.sub-badge.err { background: var(--err-soft); color: var(--err); }
+
+.strip-3 {
+  display: grid;
+  grid-template-columns: 0.9fr 1fr 1fr;
+  gap: 8px;
+}
+.strip-4 {
+  display: grid;
+  grid-template-columns: 0.82fr 1fr 1fr 1fr;
+  gap: 7px;
+}
+.strip-3 .tile-img {
+  aspect-ratio: auto;
+  height: 152px;
+}
+.strip-4 .tile-img {
+  aspect-ratio: auto;
+  height: 122px;
+}
+.tile {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.tile.accent { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.tile.ok { border-color: var(--ok); box-shadow: 0 0 0 1px var(--ok); }
+.tile-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tile-img.ref-pad { padding: 8px; }
+.tile-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tile-img.ref-pad img { object-fit: contain; }
+.tile-cap {
+  padding: 4px 6px;
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  font-weight: 600;
+  text-align: center;
+  background: var(--panel-alt);
+  color: var(--ink-2);
+  border-top: 1px solid var(--line);
+}
+.tile.accent .tile-cap { background: var(--accent); color: #ffffff; border-top-color: var(--accent); }
+.tile.ok .tile-cap { background: var(--ok); color: #ffffff; border-top-color: var(--ok); }
+
+.contract-bar {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 8px 10px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+.cb-item strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.cb-item span {
+  font-size: 9.8px;
+  color: var(--ink-3);
+}
+
+/* ===== Center Column: Pipeline + Qualitative 2x5 ===== */
+.pipeline-box {
+  background: #faf9f5;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px;
+}
+.pipeline-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.mini-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.mini-step {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 7px 9px;
+  font-size: 11px;
+  line-height: 1.38;
+  color: var(--ink-2);
+}
+.mini-step strong {
+  display: block;
+  font-size: 11.4px;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.qual-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.qual-row-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.2px;
+  color: var(--ink-3);
+}
+.strip-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.strip-5 .tile-img {
+  aspect-ratio: auto;
+  height: 92px;
+}
+
+/* ===== Tables ===== */
+table.ptable {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  font-size: 11px;
+}
+table.ptable th {
+  background: var(--panel-alt);
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  padding: 4px 6px;
+  text-align: left;
+  border-bottom: 1px solid var(--line-strong);
+}
+table.ptable td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+}
+table.ptable tr:last-child td { border-bottom: none; }
+table.ptable th.r, table.ptable td.r {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+table.ptable tr.best td {
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ===== Column 3: Native SVG Charts & Relocation 3x3 ===== */
+.chart-box {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+.reloc-wrap {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+.grid3x3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  background: #ffffff;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.gcell {
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.2;
+  color: var(--ink-3);
+  border-radius: 2px;
+}
+.gcell.weak {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+  color: var(--ok);
+  font-weight: 700;
+}
+.gcell.reg {
+  background: var(--err-soft);
+  border-color: var(--err);
+  color: var(--err);
+  font-weight: 700;
+}
+
+.takeaway-box {
+  background: var(--dark);
+  color: #faf9f5;
+  border-radius: 6px;
+  padding: 11px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.takeaway-box .t-head {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+.takeaway-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.4px;
+  line-height: 1.4;
+  color: #dfdad0;
+}
+.takeaway-list strong { color: #ffffff; }
+
+@media print {
+  html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+  .poster-toolbar { display: none !important; }
+  .poster-stage { padding: 0 !important; display: block !important; }
+  .paper-poster { box-shadow: none !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="poster-toolbar">
+  <a href="index.html">&larr; Back to Website</a>
+  <button type="button" class="primary" onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<div class="poster-stage">
+<main class="paper-poster" id="posterCanvas">
+
+  <!-- ==================== CONFERENCE POSTER HEADER ==================== -->
+  <header class="poster-header">
+    <div class="hdr-left">
+      <img src="logo.png" alt="DataEvolver Logo" class="hdr-mark">
+      <div>
+        <div class="hdr-kicker-row">
+          <span class="venue-pill coral">arXiv:2605.01789</span>
+          <span class="venue-pill">KDD 2026 AIDataSci Oral</span>
+          <span class="venue-pill">BAAI 2026 Agent for Science Poster</span>
+          <span class="venue-pill">Technical Report &middot; Sept 2026</span>
+        </div>
+        <h1 class="poster-title">DataEvolver: A 3D Data Harness for Failure-to-Data Evolution</h1>
+        <div class="poster-authors">
+          Qisong Zhang<sup>1,*</sup>, Wenzhuo Wu<sup>1,*</sup>, Zhuangzhuang Jia<sup>1</sup>, Yunhao Yang<sup>1</sup>, Shuo Zhang<sup>1</sup>,
+          Huayu Zhang<sup>2</sup>, Xianghao Zang<sup>2</sup>, Zhixiang He<sup>2</sup>, Zhongjiang He<sup>2,&dagger;</sup>, Kongming Liang<sup>1,&ddagger;</sup>, Zhanyu Ma<sup>1</sup>
+        </div>
+        <div class="poster-affils">
+          <sup>1</sup>School of Artificial Intelligence, Beijing University of Posts and Telecommunications (BUPT) &nbsp;&middot;&nbsp;
+          <sup>2</sup>China Telecom Artificial Intelligence Technology Co., Ltd. (TeleAI) &nbsp;&middot;&nbsp;
+          <sup>*</sup>Equal contribution &nbsp;<sup>&dagger;</sup>Project lead &nbsp;<sup>&ddagger;</sup>Corresponding author
+        </div>
+      </div>
+    </div>
+
+    <div class="hdr-right">
+      <div class="logo-stack">
+        <div class="logo-pills">
+          <img src="images/paper/bupt_logo.png" alt="BUPT">
+          <span class="logo-divider"></span>
+          <img src="images/paper/teleai_logo.png" alt="TeleAI">
+        </div>
+        <div class="hdr-url">pris-cv.github.io/DataEvolver</div>
+      </div>
+      <div class="qr-card">
+        <img src="images/paper/qr_project.svg" alt="QR code to DataEvolver project page">
+        <span>Project &amp; Code</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 3-COLUMN POSTER BODY ==================== -->
+  <div class="poster-body">
+
+    <!-- ==================== COLUMN 1: MOTIVATION + BOUNDED 3D REPAIR ==================== -->
+    <div class="col">
+
+      <section class="sec">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-num coral">01</span>
+            <h2 class="sec-title">Motivation &amp; Core Findings</h2>
+          </div>
+          <span class="sec-tag">Problem &rarr; Thesis</span>
+        </div>
+
+        <div class="lead-quote">
+          <strong>Key Question:</strong> Programmable 3D engines make viewpoints explicit, yet how do we turn a model's <em>failures</em> into executable synthesis requests&mdash;and guarantee the retrained model does not silently regress elsewhere?
+        </div>
+
+        <ul class="bullet-list">
+          <li><strong>Bounded Revision Protocol:</strong> Freezes the reference model (champion &theta;<sub>0</sub>), request budget (M=72), sample contract, and admission guards before training.</li>
+          <li><strong>Two Separate Decisions:</strong> <em>Usable training data</em> (sample contract) and an <em>acceptable model update</em> (regression-aware admission gate) are governed independently.</li>
+        </ul>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val coral">&minus;14.95&deg;</div>
+            <div class="kpi-lbl">Weak-4 Rot. Error</div>
+            <div class="kpi-sub">vs. Uniform-72 (&plusmn;1.10&deg;, 3 seeds)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">+0.54 dB</div>
+            <div class="kpi-lbl">Weak-4 PSNR Gain</div>
+            <div class="kpi-sub">with lower overall LPIPS (0.2014)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val ok">3 / 3</div>
+            <div class="kpi-lbl">Camera Replays</div>
+            <div class="kpi-sub">All Promote; front error &lt;4.39&deg;</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val err">Rollback</div>
+            <div class="kpi-lbl">Relocation Gate</div>
+            <div class="kpi-sub">18/18 valid, blocked on drift</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec grow">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-num coral">02</span>
+            <h2 class="sec-title">Executable Bounded 3D Scene Repair</h2>
+          </div>
+          <span class="sec-tag">Pose Locked</span>
+        </div>
+
+        <div class="sub-label">
+          <span>Case A &middot; Foliage Occlusion Restaging (Retro Camera)</span>
+          <span class="sub-badge">5.1&times; visible pixels</span>
+        </div>
+        <div class="strip-3">
+          <div class="tile">
+            <div class="tile-img ref-pad"><img src="images/paper/repair_cam_ref.jpg" alt="Camera reference"></div>
+            <div class="tile-cap">Reference Asset</div>
+          </div>
+          <div class="tile">
+            <div class="tile-img"><img src="images/paper/repair_cam_before.jpg" alt="Pre-repair occluded"></div>
+            <div class="tile-cap">Pre-Repair &middot; 1.04%</div>
+          </div>
+          <div class="tile ok">
+            <div class="tile-img"><img src="images/paper/repair_cam_after.jpg" alt="After repair unoccluded"></div>
+            <div class="tile-cap">Repaired &middot; 5.33%</div>
+          </div>
+        </div>
+        <p style="font-size:11.3px;line-height:1.4;color:var(--ink-2)">
+          Local VLM flags foreground leaves blocking the lens. Policy translates non-target foliage by <span class="mono">(+1.21, &minus;0.12, 0) m</span> with target &amp; camera extrinsics fixed, recovering <span class="mono">10,880 &rarr; 55,877</span> visible target pixels.
+        </p>
+
+        <div class="sub-label" style="margin-top:4px">
+          <span>Case B &middot; Multi-Round Cord Topology Evolution (Toaster)</span>
+          <span class="sub-badge coral">R0 &rarr; R5</span>
+        </div>
+        <div class="strip-4">
+          <div class="tile">
+            <div class="tile-img ref-pad"><img src="images/paper/repair_toaster_ref.jpg" alt="Toaster ref"></div>
+            <div class="tile-cap">Reference</div>
+          </div>
+          <div class="tile">
+            <div class="tile-img"><img src="images/paper/repair_toaster_r0.jpg" alt="Round 0"></div>
+            <div class="tile-cap">R0: Broken</div>
+          </div>
+          <div class="tile">
+            <div class="tile-img"><img src="images/paper/repair_toaster_r2.jpg" alt="Round 2"></div>
+            <div class="tile-cap">R2: Bent</div>
+          </div>
+          <div class="tile ok">
+            <div class="tile-img"><img src="images/paper/repair_toaster_r5.jpg" alt="Round 5"></div>
+            <div class="tile-cap">R5: Admitted</div>
+          </div>
+        </div>
+
+        <div class="contract-bar">
+          <div class="cb-item"><strong>29 &rarr; 31/72</strong><span>Admitted (43.1%)</span></div>
+          <div class="cb-item"><strong>&ge; 5% / &ge; 1%</strong><span>Margin / Mask</span></div>
+          <div class="cb-item"><strong>&ge; 0.80</strong><span>96&sup2; Ray Ratio</span></div>
+          <div class="cb-item"><strong>0 Clip</strong><span>Mesh Check</span></div>
+        </div>
+        <div style="background:#ffffff;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:4px;padding:6px 9px;font-size:10.6px;line-height:1.35;color:var(--ink-2)">
+          <strong style="color:var(--ink)">Repair Guarantee:</strong> Only non-target props, lighting, and exposure move; target pose &amp; camera extrinsics stay frozen.
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ==================== COLUMN 2 (CENTER): METHODDRAW PIPELINE + QUALITATIVE ==================== -->
+    <div class="col">
+
+      <section class="sec white">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-num">03</span>
+            <h2 class="sec-title">Two-Loop 3D Data Harness Architecture</h2>
+          </div>
+          <span class="sec-tag">Decoupled Diagnosis &amp; Admission</span>
+        </div>
+
+        <div class="pipeline-box">
+          <img src="images/paper/pipeline_two_loop.svg" alt="DataEvolver Two-Loop MethodDraw Pipeline">
+        </div>
+
+        <div class="mini-steps">
+          <div class="mini-step">
+            <strong style="color:var(--accent)">1. Failure-to-Data Interface</strong>
+            VGGT profiles 32 azimuth&ndash;elevation cells and compiles Weak-4 into 72 explicit Blender requests.
+          </div>
+          <div class="mini-step">
+            <strong>2. Deterministic Sample Gate</strong>
+            VLM flags visual defects for bounded repair (&le;2 rounds); geometric contract decides admission A<sub>Q</sub>.
+          </div>
+          <div class="mini-step">
+            <strong style="color:var(--teal)">3. Regression-Aware Gate</strong>
+            Independent OriAnyV2 checks target gain (&ge;5%), non-target drift (&le;+2%), and front redline (&lt;5.00&deg;).
+          </div>
+        </div>
+      </section>
+
+      <section class="sec grow white">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-num">04</span>
+            <h2 class="sec-title">Camera-Controlled Editing: Qualitative &amp; Benchmark Results</h2>
+          </div>
+          <span class="sec-tag">384 Pairs &middot; 4 Settings</span>
+        </div>
+
+        <div class="qual-matrix">
+          <div class="qual-row-head">
+            <span><strong>Row 1:</strong> Retro Camera &middot; Azimuth &minus;45&deg;, Elevation 0&deg; (unseen rear surface)</span>
+            <span>512 &times; 512 evaluation</span>
+          </div>
+          <div class="strip-5">
+            <div class="tile"><div class="tile-img"><img src="images/paper/qual_camera_input.jpg" alt="Camera input"></div><div class="tile-cap">Input</div></div>
+            <div class="tile"><div class="tile-img"><img src="images/paper/qual_camera_gt.jpg" alt="Camera GT"></div><div class="tile-cap">Ground Truth</div></div>
+            <div class="tile"><div class="tile-img"><img src="images/paper/qual_camera_base.jpg" alt="Camera Base"></div><div class="tile-cap">Base</div></div>
+            <div class="tile"><div class="tile-img"><img src="images/paper/qual_camera_fal.jpg" alt="Camera fal"></div><div class="tile-cap">fal LoRA</div></div>
+            <div class="tile accent"><div class="tile-img"><img src="images/paper/qual_camera_ours.jpg" alt="Camera DataEvolver"></div><div class="tile-cap">DataEvolver</div></div>
+          </div>
+
+          <div class="qual-row-head" style="margin-top:2px">
+            <span><strong>Row 2:</strong> Espresso Machine &middot; Azimuth 270&deg;, Elevation +30&deg; (multi-axis shift)</span>
+            <span>Semantic prompt</span>
+          </div>
+          <div class="strip-5">
+            <div class="tile"><div class="tile-img"><img src="images/paper/qual_coffee_input.jpg" alt="Coffee input"></div><div class="tile-cap">Input</div></div>
+            <div class="tile"><div class="tile-img"><img src="images/paper/qual_coffee_gt.jpg" alt="Coffee GT"></div><div class="tile-cap">Ground Truth</div></div>
+            <div class="tile"><div class="tile-img"><img src="images/paper/qual_coffee_base.jpg" alt="Coffee Base"></div><div class="tile-cap">Base</div></div>
+            <div class="tile"><div class="tile-img"><img src="images/paper/qual_coffee_fal.jpg" alt="Coffee fal"></div><div class="tile-cap">fal LoRA</div></div>
+            <div class="tile accent"><div class="tile-img"><img src="images/paper/qual_coffee_ours.jpg" alt="Coffee DataEvolver"></div><div class="tile-cap">DataEvolver</div></div>
+          </div>
+        </div>
+
+        <table class="ptable" style="margin-top:auto">
+          <thead>
+            <tr>
+              <th>Checkpoint (Camera Benchmark, 384 pairs)</th>
+              <th class="r">PSNR &uarr;</th>
+              <th class="r">SSIM &uarr;</th>
+              <th class="r">LPIPS &darr;</th>
+              <th class="r">FID &darr;</th>
+              <th class="r">Acc@45&deg; &uarr;</th>
+              <th class="r">Med. Rot &darr;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Base (Qwen-Image-Edit-2511)</td>
+              <td class="r">12.82</td><td class="r">0.6679</td><td class="r">0.5595</td><td class="r">95.88</td><td class="r">12.50%</td><td class="r">64.80&deg;</td>
+            </tr>
+            <tr>
+              <td>Public fal multi-angle LoRA</td>
+              <td class="r">12.93</td><td class="r">0.6804</td><td class="r">0.5597</td><td class="r">93.05</td><td class="r">22.40%</td><td class="r">109.46&deg;</td>
+            </tr>
+            <tr>
+              <td>DataEvolver &mdash; Initial (420 pairs, 6 obj.)</td>
+              <td class="r">13.29</td><td class="r">0.6813</td><td class="r">0.5303</td><td class="r">89.41</td><td class="r">22.92%</td><td class="r">&mdash;</td>
+            </tr>
+            <tr class="best">
+              <td>DataEvolver &mdash; LOOP2 (ours)</td>
+              <td class="r">14.36</td><td class="r">0.7223</td><td class="r">0.5058</td><td class="r">89.19</td><td class="r">33.33%</td><td class="r">51.42&deg;</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="font-size:10.6px;color:var(--ink-3);line-height:1.35">
+          <strong>SpatialEdit Transfer (179 pairs):</strong> LOOP2 lowers VGGT rotation error to <span class="mono" style="color:var(--ink)">50.12&deg;</span> vs. <span class="mono">59.33&deg;</span> (fal LoRA); fal has slightly higher raw transfer PSNR (<span class="mono">12.23</span> vs. <span class="mono">12.06 dB</span>). 3DGS check on benchmark scenes: <span class="mono">32.56 dB / 0.9834 SSIM</span>.
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ==================== COLUMN 3: MATCHED-BUDGET + ROLLBACK + TAKEAWAYS ==================== -->
+    <div class="col">
+
+      <section class="sec">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-num teal">05</span>
+            <h2 class="sec-title">Matched 72-Request Study</h2>
+          </div>
+          <span class="sec-tag">288 Pairs &middot; 3 Seeds</span>
+        </div>
+
+        <div class="chart-box" style="padding:10px 12px">
+          <svg viewBox="0 0 436 164" width="100%" style="display:block" aria-label="Matched 72-request allocation bar chart">
+            <!-- Panel 1: Weak-4 Rotation (deg) -->
+            <text x="6" y="14" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#141413">Weak-4 Rot. (&deg;) &darr;</text>
+            <line x1="8" y1="138" x2="132" y2="138" stroke="#c8bfb0" stroke-width="1"/>
+            <rect x="16" y="42" width="28" height="96" fill="#bfb8ac" rx="2"/>
+            <text x="30" y="37" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#4c4b45">112.2</text>
+            <text x="30" y="152" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#68665f">Base</text>
+            <rect x="54" y="95" width="28" height="43" fill="#7c786e" rx="2"/>
+            <line x1="68" y1="92" x2="68" y2="98" stroke="#141413" stroke-width="1.2"/>
+            <text x="68" y="88" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#3b3a36">50.45</text>
+            <text x="68" y="152" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#68665f">Unif.</text>
+            <rect x="92" y="108" width="28" height="30" fill="#c15f3c" rx="2"/>
+            <line x1="106" y1="104" x2="106" y2="112" stroke="#141413" stroke-width="1.2"/>
+            <text x="106" y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.8" font-weight="700" fill="#c15f3c">35.50</text>
+            <text x="106" y="152" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" fill="#c15f3c">Tgt.</text>
+
+            <!-- Panel 2: Weak-4 PSNR (dB) -->
+            <text x="154" y="14" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#141413">Weak-4 PSNR (dB) &uarr;</text>
+            <line x1="156" y1="138" x2="280" y2="138" stroke="#c8bfb0" stroke-width="1"/>
+            <rect x="164" y="96" width="28" height="42" fill="#bfb8ac" rx="2"/>
+            <text x="178" y="91" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#4c4b45">12.22</text>
+            <text x="178" y="152" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#68665f">Base</text>
+            <rect x="202" y="66" width="28" height="72" fill="#7c786e" rx="2"/>
+            <text x="216" y="61" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#3b3a36">13.88</text>
+            <text x="216" y="152" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#68665f">Unif.</text>
+            <rect x="240" y="54" width="28" height="84" fill="#c15f3c" rx="2"/>
+            <text x="254" y="48" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.8" font-weight="700" fill="#c15f3c">14.43</text>
+            <text x="254" y="152" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" fill="#c15f3c">Tgt.</text>
+
+            <!-- Panel 3: Overall LPIPS -->
+            <text x="302" y="14" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#141413">Overall LPIPS &darr;</text>
+            <line x1="304" y1="138" x2="428" y2="138" stroke="#c8bfb0" stroke-width="1"/>
+            <rect x="312" y="45" width="28" height="93" fill="#bfb8ac" rx="2"/>
+            <text x="326" y="40" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.2" fill="#4c4b45">.2636</text>
+            <text x="326" y="152" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#68665f">Base</text>
+            <rect x="350" y="65" width="28" height="73" fill="#7c786e" rx="2"/>
+            <text x="364" y="60" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.2" fill="#3b3a36">.2058</text>
+            <text x="364" y="152" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#68665f">Unif.</text>
+            <rect x="388" y="68" width="28" height="70" fill="#c15f3c" rx="2"/>
+            <text x="402" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.4" font-weight="700" fill="#c15f3c">.2014</text>
+            <text x="402" y="152" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" fill="#c15f3c">Tgt.</text>
+          </svg>
+        </div>
+
+        <!-- Paired Trade-off Diverging Visual -->
+        <div class="chart-box" style="padding:10px 12px">
+          <div style="font-family:var(--font-mono);font-size:9.8px;font-weight:600;color:var(--ink-3);margin-bottom:5px">PAIRED EFFECT (TARGETED &minus; UNIFORM, DEGREES &middot; NEGATIVE FAVORS TARGETED)</div>
+          <svg viewBox="0 0 436 84" width="100%" style="display:block">
+            <line x1="278" y1="2" x2="278" y2="80" stroke="#8e8b82" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="4" y="20" font-family="Inter,sans-serif" font-size="10.8" font-weight="700" fill="#141413">Weak-4</text>
+            <rect x="128.5" y="9" width="149.5" height="15" fill="#c15f3c" rx="2"/>
+            <text x="324" y="20" font-family="JetBrains Mono,monospace" font-size="10.4" font-weight="700" fill="#c15f3c">&minus;14.950 &plusmn; 1.097&deg;</text>
+            <text x="4" y="47" font-family="Inter,sans-serif" font-size="10.8" fill="#3b3a36">Non-Weak-4</text>
+            <rect x="278" y="36" width="23.7" height="15" fill="#7c786e" rx="2"/>
+            <text x="324" y="47" font-family="JetBrains Mono,monospace" font-size="10.4" fill="#3b3a36">+2.370 &plusmn; 0.046&deg;</text>
+            <text x="4" y="74" font-family="Inter,sans-serif" font-size="10.8" fill="#3b3a36">Overall (288)</text>
+            <rect x="278" y="63" width="3" height="15" fill="#7c786e" rx="1"/>
+            <text x="324" y="74" font-family="JetBrains Mono,monospace" font-size="10.4" fill="#3b3a36">+0.205 &plusmn; 0.125&deg;</text>
+          </svg>
+        </div>
+
+        <table class="ptable">
+          <thead>
+            <tr>
+              <th>Camera Replay</th>
+              <th class="r">Weak-4 &Delta;</th>
+              <th class="r">Front (&lt;5&deg;)</th>
+              <th class="r">Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Seed 42</td><td class="r">&minus;13.790&deg;</td><td class="r">4.382&deg;</td><td class="r" style="color:var(--ok);font-weight:700">PROMOTE</td></tr>
+            <tr><td>Seed 43</td><td class="r">&minus;15.970&deg;</td><td class="r">4.195&deg;</td><td class="r" style="color:var(--ok);font-weight:700">PROMOTE</td></tr>
+            <tr><td>Seed 44</td><td class="r">&minus;15.090&deg;</td><td class="r">4.251&deg;</td><td class="r" style="color:var(--ok);font-weight:700">PROMOTE</td></tr>
+          </tbody>
+        </table>
+        <div style="font-size:10.5px;color:var(--ink-3);line-height:1.35">
+          Against Base, Targeted cuts Non-Weak-4 error <span class="mono">64.13&deg; &rarr; 34.64&deg;</span>, clearing all champion-based admission guards.
+        </div>
+      </section>
+
+      <section class="sec grow">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-num teal">06</span>
+            <h2 class="sec-title">Cross-Task Gate: Relocation Rollback</h2>
+          </div>
+          <span class="sub-badge err">Observed Rollback</span>
+        </div>
+
+        <div class="reloc-wrap">
+          <div class="grid3x3" aria-label="3x3 object relocation grid">
+            <div class="gcell weak">L / Back<br>Weak-2 &check;</div>
+            <div class="gcell">C / Back<br>OK</div>
+            <div class="gcell weak">R / Back<br>Weak-2 &check;</div>
+            <div class="gcell">L / Mid<br>OK</div>
+            <div class="gcell reg">C / Mid<br>Drift &times;</div>
+            <div class="gcell">R / Mid<br>OK</div>
+            <div class="gcell">L / Front<br>OK</div>
+            <div class="gcell reg">C / Front<br>Drift &times;</div>
+            <div class="gcell reg">R / Front<br>Drift &times;</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:11.6px;line-height:1.42;color:var(--ink-2)">
+            <div><strong>Same controller, new factor space (X &times; Y):</strong> Compiles 18 placement requests for Weak-2 (<span class="mono">L/Back, R/Back</span>).</div>
+            <div><strong>Data passes, model fails guard:</strong> All <span class="mono">18/18</span> samples pass admission; Weak-2 centroid error drops <span class="mono">0.3492 &rarr; 0.0480</span> (<span class="mono">&minus;86.3%</span>).</div>
+            <div style="color:var(--err);font-weight:600">Yet 3 protected foreground cells regress &rarr; Controller returns ROLLBACK &amp; keeps &theta;<sub>0</sub>.</div>
+          </div>
+        </div>
+
+        <table class="ptable">
+          <thead>
+            <tr><th>Adapter Interface</th><th>Camera Viewpoint</th><th>Object Relocation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Factor / Requests</td><td class="mono">8&times;4&times;3 &middot; 72/arm</td><td class="mono">3&times;3 grid &middot; 18 req</td></tr>
+            <tr><td>Diag. / Adm.</td><td>VGGT / OriAnyV2</td><td>Centroid / Centroid</td></tr>
+            <tr><td><strong>Outcome</strong></td><td style="color:var(--ok);font-weight:700">PROMOTE (3/3)</td><td style="color:var(--err);font-weight:700">ROLLBACK (1/1)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <aside class="takeaway-box" style="padding:13px 15px;gap:8px">
+        <div class="t-head">07 &middot; Key Takeaways</div>
+        <ul class="takeaway-list" style="gap:7px;font-size:11.8px">
+          <li><strong>1. Targeted &gt; Uniform:</strong> Allocating the same 72 requests to Weak-4 cuts target rotation error by <strong>14.95&deg;</strong> and lifts PSNR by <strong>+0.54 dB</strong>.</li>
+          <li><strong>2. Pose-Locked 3D Repair:</strong> Moving non-target clutter recovers <strong>5.1&times;</strong> visible target pixels without breaking ground-truth camera geometry.</li>
+          <li><strong>3. Separate Data &amp; Model Gates:</strong> Relocation Rollback proves valid data and strong target gains must still clear protected-cell guards.</li>
+        </ul>
+      </aside>
+
+    </div>
+  </div>
+</main>
+</div>
+
+<script>
+// Fit poster cleanly into any browser window while keeping 1:1 print & render-mode fidelity
+(function () {
+  if (new URLSearchParams(location.search).get('render') === '1') {
+    document.body.classList.add('render-mode');
+    return;
+  }
+  const poster = document.getElementById('posterCanvas');
+  function fit() {
+    if (window.matchMedia('print').matches) { poster.style.transform = ''; return; }
+    const availW = window.innerWidth - 40;
+    const scale = Math.min(1, availW / 1680);
+    poster.style.transformOrigin = 'top center';
+    poster.style.transform = scale < 1 ? `scale(${scale})` : '';
+    poster.style.marginBottom = scale < 1 ? `${(1188 * scale) - 1188}px` : '';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+  if (new URLSearchParams(location.search).get('print') === '1') {
+    setTimeout(() => window.print(), 450);
+  }
+})();
+</script>
+</body>
+</html>
