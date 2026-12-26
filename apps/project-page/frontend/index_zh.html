@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DataEvolver — 让数据自主构建并持续进化</title>
+<title>DataEvolver — 让训练数据在反馈中进化</title>
 <meta name="description" content="DataEvolver turns diagnosed model failures into targeted 3D synthetic supervision, bounded scene repairs, and regression-guarded model admission.">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2318,6 +2318,7 @@ input[type="range"].iui-slider::-moz-range-thumb {
   .iui-body { padding: 16px; }
 }
 </style>
+<link rel="stylesheet" href="interiors.css">
 </head>
 <body>
 
@@ -2337,7 +2338,7 @@ input[type="range"].iui-slider::-moz-range-thumb {
       </a>
     </div>
     <ul class="nav-links">
-      <li><a href="#poster"><span class="k">[P]</span>Poster</a></li>
+      <li><a href="#scenes"><span class="k">[S]</span>Scenes</a></li>
       <li><a href="#harness"><span class="k">[1]</span>Harness</a></li>
       <li><a href="#results"><span class="k">[2]</span>Results</a></li>
       <li><a href="#repair"><span class="k">[3]</span>Repair</a></li>
@@ -2364,27 +2365,54 @@ input[type="range"].iui-slider::-moz-range-thumb {
 <header class="hero" id="top">
   <div class="wrap">
     <div class="hero-grid">
-      <div>
-        <div class="meta-pills">
-          <span class="pill pill-featured">arXiv:2605.01789</span>
-          <span class="pill"><span class="pill-dot"></span>Technical Report · Sept 2026</span>
-          <span class="pill">KDD 2026 AIDataSci Oral</span>
-          <span class="pill">BAAI 2026 Poster</span>
-        </div>
-
-        <div class="hero-hd-tile" id="heroTile" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <div class="intro-mark"><span class="hero-hd-tile" id="heroTile" aria-hidden="true"></span>DataEvolver <i>/</i> Code to 3D</div>
         <h1 id="h1">Let Your Data Build and Improve Itself</h1>
-
-        <p class="hero-sub">
-          <strong style="color:var(--ink);font-weight:500">A 3D Data Harness for Failure-to-Data Evolution.</strong> When an image-editing model fails on specific camera angles or object placements, DataEvolver diagnoses where it breaks, synthesizes and repairs targeted 3D training pairs, and only promotes the updated model if it clears frozen safety guards.
-        </p>
-
+        <p class="hero-sub">How do we teach an agent to build a room with code? DataEvolver creates examples for supervised fine-tuning, starting with a brief and one reference image per scene.</p>
         <div class="hero-actions">
-          <a href="https://arxiv.org/abs/2605.01789" class="btn btn-coral" target="_blank" rel="noopener">Read Technical Report</a>
-          <a href="https://github.com/PRIS-CV/DataEvolver" class="btn btn-solid" target="_blank" rel="noopener">View Code on GitHub</a>
-          <a href="#results" class="btn btn-ghost">Explore Results</a>
+          <a href="#scenes" class="btn btn-coral">Explore the process ↓</a>
+          <a href="https://arxiv.org/abs/2605.01789" class="btn btn-ghost" target="_blank" rel="noopener">Paper ↗</a>
+          <a href="#poster" class="btn btn-ghost">Poster</a>
         </div>
-
+        <div class="scene-awards"><span>KDD 2026 · AIDataSci Workshop · Oral</span><i></i><span>BAAI 2026 · Poster</span></div>
+      </div>
+      <div id="showroom">
+        <div class="room-title"><div><span id="roomIndex"></span><strong id="roomName"></strong></div><button class="enlarge" type="button"><span data-local="expand"></span> <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2H8 M12 2H18V8 M18 12V18H12 M8 18H2V12"/></svg></button></div>
+        <div class="room-view">
+          <img class="target" width="1920" height="1080" fetchpriority="high" src="images/interiors/piano/v4.webp" alt="Piano lounge, final Blender render">
+          <img class="given" width="1920" height="1080" fetchpriority="high" src="images/interiors/piano/ref.webp" alt="Piano lounge, reference">
+          <span class="src-label" data-local="ref"></span><span class="gt-label" data-local="final"></span>
+          <span class="grip"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="m14 13-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+          <input type="range" min="0" max="100" value="45" aria-label="Compare the reference and final render">
+        </div>
+        <div id="roomChoices"></div>
+      </div>
+    </div>
+    <section id="scenes" aria-labelledby="taskTitle">
+      <div class="sceneNav">
+        <div><span class="scene-nr" data-local="cases"></span><span class="scene-slash">/</span><span id="sceneCount"></span></div>
+        <div class="scene-jump"><button data-move="-1">←</button><select id="casePick" aria-label="Scene"></select><button data-move="1">→</button></div>
+      </div>
+      <div class="case-body">
+        <div class="case-copy">
+          <h2 id="taskTitle"></h2>
+          <p id="taskBrief"></p>
+          <details id="prompt"><summary data-local="brief"></summary><p></p></details>
+          <dl class="room-facts"></dl>
+          <div class="asset-note" data-local="files"></div>
+          <details class="caseSetup"><summary data-local="setup"></summary><p data-local="agent"></p><code>deepseek-v4.1-flash-1214</code></details>
+        </div>
+        <div class="proofs">
+          <div class="proof-nav">
+            <div><button data-mode="versions" aria-pressed="true" data-local="versions"></button><button data-mode="views" aria-pressed="false" data-local="views"></button></div>
+            <button id="runShow"><span>▶</span> <span data-local="replay"></span></button>
+          </div>
+          <div id="plates"></div>
+          <p id="stageCopy"></p><a class="how-loop" href="#harness" data-local="loop"></a>
+        </div>
+      </div>
+    </section>
+    <div class="credit-line">
         <div class="authors-block">
           <div>
             Qisong Zhang<sup>1,*</sup>, Wenzhuo Wu<sup>1,*</sup>, Zhuangzhuang Jia<sup>1</sup>, Yunhao Yang<sup>1</sup>, Shuo Zhang<sup>1</sup>,
@@ -2396,89 +2424,6 @@ input[type="range"].iui-slider::-moz-range-thumb {
             <sup>*</sup>Equal contribution &nbsp;<sup>&dagger;</sup>Project lead &nbsp;<sup>&ddagger;</sup>Corresponding author
           </div>
         </div>
-        <div class="hero-meta-bar" aria-label="Report metadata">
-          <div>
-            <div class="lb" data-i18n-meta="0">PUBLISHED</div>
-            <div class="vv" data-i18n-meta="1">Sept 2026 · arXiv:2605.01789</div>
-          </div>
-          <div>
-            <div class="lb" data-i18n-meta="2">VENUE</div>
-            <div class="vv" data-i18n-meta="3">KDD 2026 Oral · BAAI Poster</div>
-          </div>
-          <div>
-            <div class="lb" data-i18n-meta="4">TESTBEDS</div>
-            <div class="vv" data-i18n-meta="5">Camera (96) · Relocation (3×3)</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hero Right: Live Interactive WebGL 3D Pose Dome + Revision Trace -->
-      <aside class="pixel-box webgl-card" aria-label="Interactive WebGL 3D camera pose dome">
-        <div class="webgl-head">
-          <div class="webgl-title">
-            <span class="webgl-dot"></span>
-            <span>WebGL 3D Factor Space</span>
-          </div>
-          <div class="webgl-modes" role="tablist" aria-label="3D visualization mode">
-            <button type="button" class="webgl-mode-btn active" data-gl-mode="dome">96 Poses</button>
-            <button type="button" class="webgl-mode-btn" data-gl-mode="weak4">Weak-4 Focus</button>
-            <button type="button" class="webgl-mode-btn" data-gl-mode="grid">3&times;3 Grid</button>
-          </div>
-        </div>
-        <div class="webgl-stage" id="webglStage">
-          <canvas id="webglDome" aria-label="Interactive 3D orbital dome of 96 camera poses with highlighted Weak-4 cells"></canvas>
-          <div class="webgl-hud">
-            <span class="webgl-hud-badge" id="webglReadout">Drag to orbit &middot; 8 azim &times; 4 elev &times; 3 radii</span>
-            <span class="webgl-hud-legend" id="webglLegend">
-              <span><i style="background:#d97757"></i>Weak-4</span>
-              <span><i style="background:#5db8a6"></i>Guarded</span>
-            </span>
-          </div>
-        </div>
-        <div class="cc-log" style="margin-top:0;border:none;border-top:1px solid var(--line-dark)">
-          <div class="cc-line"><span class="sym">&#9210;</span><span><strong>diagnose</strong>(&theta;<sub>0</sub>, 288 dev pairs) &rarr; 4 Weak-4 cells &rarr; 72 requests</span></div>
-          <div class="cc-line"><span class="sym-ok">&#10003;</span><span><strong>Camera Viewpoint</strong>: Weak-4 &minus;14.95&deg; vs Uniform &rarr; <strong>PROMOTE (3/3)</strong></span></div>
-          <div class="cc-line"><span class="sym-err">&#10005;</span><span><strong>Object Relocation</strong>: target &minus;86.3%, foreground drifts &rarr; <strong>ROLLBACK</strong></span></div>
-        </div>
-      </aside>
-    </div>
-
-    <!-- Academic Conference Project Poster Showcase (3-Column Print-Ready Poster) -->
-    <figure class="media-showcase reveal patrol-host" id="poster" aria-label="DataEvolver Academic Conference Project Poster">
-      <div class="media-stage" data-lb-trigger="images/paper/dataevolver_poster.jpg" data-lb-title="DataEvolver — Full Academic Conference Project Poster (Click outside or press Esc to close)">
-        <img src="images/paper/dataevolver_poster.jpg" alt="DataEvolver 3-column academic conference project poster featuring BUPT and TeleAI affiliations, MethodDraw two-loop harness diagram, camera qualitative matrix, matched 72-request charts, bounded 3D repair renders, and object-relocation rollback proof">
-      </div>
-      <figcaption class="media-bar">
-        <div><strong>Academic Project Poster (A0/A1 Landscape)</strong> &middot; Full 3-column conference poster combining real Blender renders, MethodDraw architecture, matched-budget charts, and QR link. Click to inspect full resolution.</div>
-        <div class="media-actions">
-          <a href="poster.html" target="_blank" rel="noopener" class="media-link">Interactive Poster &nearr;</a>
-          <a href="poster.html?print=1" target="_blank" rel="noopener" class="media-link">Print PDF &nearr;</a>
-        </div>
-      </figcaption>
-    </figure>
-
-    <!-- 1px Hairline Headline Metrics -->
-    <div class="art-stats" role="list" aria-label="Headline experimental findings">
-      <div class="art-stat" role="listitem">
-        <div class="art-stat-val accent">&minus;14.95&deg;</div>
-        <div class="art-stat-label">Weak-4 Rotation Error</div>
-        <div class="art-stat-note">Mean paired drop vs. uniform 72-request budget (&plusmn;1.10&deg; across 3 seeds).</div>
-      </div>
-      <div class="art-stat" role="listitem">
-        <div class="art-stat-val">+0.54 dB</div>
-        <div class="art-stat-label">Weak-4 Image Quality</div>
-        <div class="art-stat-note">PSNR gain (&plusmn;0.02 dB) with lower overall LPIPS (0.2014 vs. 0.2058).</div>
-      </div>
-      <div class="art-stat" role="listitem">
-        <div class="art-stat-val">3 / 3</div>
-        <div class="art-stat-label">Camera Gate Replays</div>
-        <div class="art-stat-note">All seeds return Promote; front-view error 4.20&deg;&ndash;4.38&deg; (&lt;5.00&deg; redline).</div>
-      </div>
-      <div class="art-stat" role="listitem">
-        <div class="art-stat-val">Rollback</div>
-        <div class="art-stat-label">Relocation Safety Check</div>
-        <div class="art-stat-note">18/18 samples valid &amp; target error 0.349 &rarr; 0.048, yet blocked on drift.</div>
-      </div>
     </div>
   </div>
 </header>
@@ -2513,9 +2458,9 @@ input[type="range"].iui-slider::-moz-range-thumb {
           <svg class="pxg" data-pxg="loop" width="16" height="16" viewBox="0 0 16 16"></svg>
           <span>01 &middot; Two-Loop Architecture</span>
         </div>
-        <h2 id="sec-harness">Two Coordinated Loops, One Frozen Protocol</h2>
+        <h2 id="sec-harness">Which Samples Help the Model?</h2>
         <p class="section-lead">
-          Programmable 3D engines make camera angles and scene state explicit. The harder question is what to generate after a model fails&mdash;and whether to trust the retrained checkpoint. Click any stage below to inspect how the data loop and model admission loop stay decoupled.
+          The five rooms show how training samples take shape. To test their underlying selection strategy, our technical report studies a separate task, editing object viewpoints. The inner loop checks and repairs samples. The outer loop evaluates the trained model and sends remaining errors back to the inner loop.
         </p>
       </div>
     </div>
@@ -2639,13 +2584,36 @@ input[type="range"].iui-slider::-moz-range-thumb {
           <svg class="pxg" data-pxg="camera" width="16" height="16" viewBox="0 0 16 16"></svg>
           <span>02 &middot; Controlled Evidence</span>
         </div>
-        <h2 id="sec-results">Targeted Allocation Beats Uniform Under the Same Budget</h2>
+        <h2 id="sec-results">Targeted Sampling Improves the Four Weakest Views</h2>
         <p class="section-lead">
           Both arms share the same 6 training objects, 72-request budget, base checkpoint, and 2,700-step LoRA schedule across three random seeds (42, 43, 44). Focusing requests on the four diagnosed weakest viewpoints (<strong>Weak-4</strong>) delivers large target gains&mdash;and honestly reveals the trade-off on non-target angles.
         </p>
       </div>
     </div>
 
+    <!-- 1px Hairline Headline Metrics -->
+    <div class="art-stats" role="list" aria-label="Headline experimental findings">
+      <div class="art-stat" role="listitem">
+        <div class="art-stat-val accent">&minus;14.95&deg;</div>
+        <div class="art-stat-label">Weak-4 Rotation Error</div>
+        <div class="art-stat-note">Mean paired drop vs. uniform 72-request budget (&plusmn;1.10&deg; across 3 seeds).</div>
+      </div>
+      <div class="art-stat" role="listitem">
+        <div class="art-stat-val">+0.54 dB</div>
+        <div class="art-stat-label">Weak-4 Image Quality</div>
+        <div class="art-stat-note">PSNR gain (&plusmn;0.02 dB) with lower overall LPIPS (0.2014 vs. 0.2058).</div>
+      </div>
+      <div class="art-stat" role="listitem">
+        <div class="art-stat-val">3 / 3</div>
+        <div class="art-stat-label">Camera Gate Replays</div>
+        <div class="art-stat-note">All seeds return Promote; front-view error 4.20&deg;&ndash;4.38&deg; (&lt;5.00&deg; redline).</div>
+      </div>
+      <div class="art-stat" role="listitem">
+        <div class="art-stat-val">Rollback</div>
+        <div class="art-stat-label">Relocation Safety Check</div>
+        <div class="art-stat-note">18/18 samples valid &amp; target error 0.349 &rarr; 0.048, yet blocked on drift.</div>
+      </div>
+    </div>
     <!-- Interactive Intelligent UI Chart Explorer -->
     <div class="iui-shell" id="allocWidget">
       <div class="iui-toolbar">
@@ -2669,6 +2637,36 @@ input[type="range"].iui-slider::-moz-range-thumb {
       </div>
     </div>
 
+    <details class="archive-demo" id="viewpointStudy">
+      <summary data-local="history">Object viewpoint study</summary>
+      <aside class="pixel-box webgl-card" aria-label="Interactive WebGL 3D camera pose dome">
+        <div class="webgl-head">
+          <div class="webgl-title">
+            <span class="webgl-dot"></span>
+            <span>WebGL 3D Factor Space</span>
+          </div>
+          <div class="webgl-modes" role="tablist" aria-label="3D visualization mode">
+            <button type="button" class="webgl-mode-btn active" data-gl-mode="dome">96 Poses</button>
+            <button type="button" class="webgl-mode-btn" data-gl-mode="weak4">Weak-4 Focus</button>
+            <button type="button" class="webgl-mode-btn" data-gl-mode="grid">3&times;3 Grid</button>
+          </div>
+        </div>
+        <div class="webgl-stage" id="webglStage">
+          <canvas id="webglDome" aria-label="Interactive 3D orbital dome of 96 camera poses with highlighted Weak-4 cells"></canvas>
+          <div class="webgl-hud">
+            <span class="webgl-hud-badge" id="webglReadout">Drag to orbit &middot; 8 azim &times; 4 elev &times; 3 radii</span>
+            <span class="webgl-hud-legend" id="webglLegend">
+              <span><i style="background:#d97757"></i>Weak-4</span>
+              <span><i style="background:#5db8a6"></i>Guarded</span>
+            </span>
+          </div>
+        </div>
+        <div class="cc-log" style="margin-top:0;border:none;border-top:1px solid var(--line-dark)">
+          <div class="cc-line"><span class="sym">&#9210;</span><span><strong>diagnose</strong>(&theta;<sub>0</sub>, 288 dev pairs) &rarr; 4 Weak-4 cells &rarr; 72 requests</span></div>
+          <div class="cc-line"><span class="sym-ok">&#10003;</span><span><strong>Camera Viewpoint</strong>: Weak-4 &minus;14.95&deg; vs Uniform &rarr; <strong>PROMOTE (3/3)</strong></span></div>
+          <div class="cc-line"><span class="sym-err">&#10005;</span><span><strong>Object Relocation</strong>: target &minus;86.3%, foreground drifts &rarr; <strong>ROLLBACK</strong></span></div>
+        </div>
+      </aside>
     <h3 id="sub-qualitative" style="margin-top:34px;margin-bottom:14px;font-family:var(--font-mono);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-2)">Qualitative Viewpoint Control</h3>
     <!-- Interactive Qualitative Viewpoint Explorer -->
     <div class="iui-shell" style="margin-top:28px" id="qualWidget">
@@ -2715,6 +2713,7 @@ input[type="range"].iui-slider::-moz-range-thumb {
       </div>
     </div>
 
+    </details>
     <h3 id="sub-benchmark" style="margin-top:34px;margin-bottom:14px;font-family:var(--font-mono);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-2)">384-Pair Benchmark &amp; Budget Simulator</h3>
     <!-- Clean Benchmark Comparison Table -->
     <div class="table-wrap">
@@ -2827,6 +2826,7 @@ input[type="range"].iui-slider::-moz-range-thumb {
       </div>
     </div>
 
+    <details class="archive-demo"><summary data-local="repairs">Object repair examples</summary>
     <div class="iui-shell" id="repairWidget">
       <div class="iui-toolbar">
         <div class="iui-tabs" role="tablist" aria-label="Repair case selector">
@@ -2925,6 +2925,7 @@ input[type="range"].iui-slider::-moz-range-thumb {
         <span class="mono">Contract: margin &ge;5% &middot; mask &ge;1% &middot; rays &ge;0.8 &middot; 0 clipping</span>
       </div>
     </div>
+    </details>
   </div>
 </section>
 
@@ -3069,15 +3070,29 @@ input[type="range"].iui-slider::-moz-range-thumb {
       </div>
     </div>
 
-    <!-- Recognition (Clean editorial rows, dropping the awkward blank certificate photo) -->
+    <!-- Academic Conference Project Poster Showcase (3-Column Print-Ready Poster) -->
+    <figure class="media-showcase reveal patrol-host" id="poster" aria-label="DataEvolver Academic Conference Project Poster">
+      <div class="media-stage" data-lb-trigger="images/paper/dataevolver_poster.jpg" data-lb-title="DataEvolver — Full Academic Conference Project Poster (Click outside or press Esc to close)">
+        <img src="images/paper/dataevolver_poster.jpg" alt="DataEvolver 3-column academic conference project poster featuring BUPT and TeleAI affiliations, MethodDraw two-loop harness diagram, camera qualitative matrix, matched 72-request charts, bounded 3D repair renders, and object-relocation rollback proof">
+      </div>
+      <figcaption class="media-bar">
+        <div><strong>Academic Project Poster (A0/A1 Landscape)</strong> &middot; Full 3-column conference poster combining real Blender renders, MethodDraw architecture, matched-budget charts, and QR link. Click to inspect full resolution.</div>
+        <div class="media-actions">
+          <a href="poster.html" target="_blank" rel="noopener" class="media-link">Interactive Poster &nearr;</a>
+          <a href="poster.html?print=1" target="_blank" rel="noopener" class="media-link">Print PDF &nearr;</a>
+        </div>
+      </figcaption>
+    </figure>
+
+
     <div style="margin-bottom:64px">
       <div class="kicker">Recognition &amp; Scope</div>
       <h2 id="sec-recognition">Academic Presentation &amp; Additional Studies</h2>
       <div class="recog-list" style="margin-top:20px">
         <div class="recog-row">
-          <div class="recog-date">KDD 2026 &middot; Oral</div>
+          <div class="recog-date">KDD 2026 &middot; Workshop</div>
           <div>
-            <div class="recog-title">AIDataSci 2026 Workshop (Oral Presentation)</div>
+            <div class="recog-title">AIDataSci 2026 Workshop (Oral Acceptance)</div>
             <div class="recog-sub">Accepted for oral presentation at the KDD 2026 Workshop on AI for Data Science.</div>
           </div>
           <div class="recog-links">
@@ -4108,6 +4123,7 @@ ls scripts/    <span class="cm"># Allocation, evaluation &amp; loop runners</spa
   });
 
   const PAL_ITEMS = [
+    { label: 'Blender · Five reconstructed interiors', key: 'S', act: () => location.hash = '#scenes' },
     { label: 'Academic Conference Project Poster', key: 'P', act: () => location.hash = '#poster' },
     { label: 'Two-Loop Harness Explorer', key: '1', act: () => location.hash = '#harness' },
     { label: 'Matched-Budget Results & Viewpoint Compare', key: '2', act: () => location.hash = '#results' },
@@ -4158,8 +4174,9 @@ ls scripts/    <span class="cm"># Allocation, evaluation &amp; loop runners</spa
   palInput.addEventListener('input', () => { palIdx = 0; renderPal(); });
 
   document.addEventListener('keydown', (e) => {
+    if (document.querySelector('.room-dialog[open]')) return;
     const tag = (document.activeElement && document.activeElement.tagName) || '';
-    const inInput = tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable;
+    const inInput = tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable;
 
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -4179,7 +4196,7 @@ ls scripts/    <span class="cm"># Allocation, evaluation &amp; loop runners</spa
     }
     if (inInput || e.metaKey || e.ctrlKey || e.altKey) return;
 
-    const map = { '1': '#harness', '2': '#results', '3': '#repair', '4': '#admission', '5': '#cite', 'p': '#poster' };
+    const map = { 's': '#scenes', '1': '#harness', '2': '#results', '3': '#repair', '4': '#admission', '5': '#cite', 'p': '#poster' };
     if (map[e.key.toLowerCase()]) { location.hash = map[e.key.toLowerCase()]; return; }
     if (e.key.toLowerCase() === 't') themeBtn.click();
   });
@@ -4190,7 +4207,7 @@ ls scripts/    <span class="cm"># Allocation, evaluation &amp; loop runners</spa
           Weak-4 glowing terracotta sightlines + animated particles,
           morphable to 3x3 Relocation Grid with drag-to-orbit.
      ============================================================ */
-  (function initWebGLDome() {
+  function initWebGLDome() {
     const glCanvas = document.getElementById('webglDome');
     const stage = document.getElementById('webglStage');
     const readout = document.getElementById('webglReadout');
@@ -4521,10 +4538,20 @@ ls scripts/    <span class="cm"># Allocation, evaluation &amp; loop runners</spa
       gl.vertexAttribPointer(pSz, 1, gl.FLOAT, false, 32, 28);
       gl.drawArrays(gl.POINTS, 0, ptArr.length / 8);
 
-      if (!reducedMotion) requestAnimationFrame(frame);
+      if (!reducedMotion && pane.open) requestAnimationFrame(frame);
     }
+    const pane = document.getElementById('viewpointStudy');
+    pane.addEventListener('toggle', () => {
+      if (pane.open) { resizeGL(); requestAnimationFrame(frame); }
+    });
     requestAnimationFrame(frame);
-  })();
+  }
+  const study = document.getElementById('viewpointStudy');
+  study.addEventListener('toggle', function initOnOpen() {
+    if (!study.open) return;
+    study.removeEventListener('toggle', initOnOpen);
+    initWebGLDome();
+  });
 
   /* Scroll-reveal observer */
   if (!reducedMotion && 'IntersectionObserver' in window) {
@@ -4902,8 +4929,8 @@ ls scripts/    <span class="cm"># Allocation, evaluation &amp; loop runners</spa
     const heroTile = document.getElementById('heroTile');
     if (heroTile && cd && cd.PIXELGRAMS && cd.createPixelgramSVG) {
       const svg = cd.createPixelgramSVG(cd.PIXELGRAMS.Update, 'hd-pxg');
-      svg.style.width = '48px';
-      svg.style.height = '48px';
+      svg.style.width = '36px';
+      svg.style.height = '36px';
       heroTile.appendChild(svg);
       if (cd.animatePixelgram) cd.animatePixelgram(svg, cd.PIXELGRAMS.Update, signal);
     }
@@ -5001,11 +5028,11 @@ ls scripts/    <span class="cm"># Allocation, evaluation &amp; loop runners</spa
     if (!langBtn) return;
 
     const ZH = {
-      title: 'DataEvolver — 让数据自主构建并持续进化',
-      nav: ['[P]海报', '[1]双闭环', '[2]实验结果', '[3]场景修复', '[4]准入闸门', '[5]引用'],
+      title: 'DataEvolver — 让训练数据在反馈中进化',
+      nav: ['[S]场景', '[1]双闭环', '[2]实验结果', '[3]场景修复', '[4]准入闸门', '[5]引用'],
       navCta: 'GitHub 仓库',
       rulerTips: [
-        '00 · 概览与 3D 机位空间',
+        '00 · 三维场景重建',
         '01 · 学术项目海报',
         '02 · 双闭环控制架构',
         '03 · 同预算实验结果',
@@ -5019,9 +5046,9 @@ ls scripts/    <span class="cm"># Allocation, evaluation &amp; loop runners</spa
         'KDD 2026 AIDataSci 口头报告',
         '智源大会 2026 海报展示'
       ],
-      h1: '让数据自主构建并持续进化',
-      heroSub: '<strong style="color:var(--ink);font-weight:500">面向“从模型失败反推训练数据”的三维数据闭环系统。</strong>当图像编辑模型在特定相机视角或物体摆放位置出错时，DataEvolver 会自动定位薄弱位置，在三维场景中定向生成并修复训练样本对，并只在候选模型通过固定安全护栏后才允许升级上线。',
-      heroActions: ['阅读技术报告', '查看 GitHub 代码', '查看实验结果'],
+      h1: '让训练数据<br>在反馈中进化',
+      heroSub: '怎样教智能体用代码搭建三维场景？我们用 DataEvolver 制作监督微调样本。每道题从一张参考图和一段描述出发，交付一间可编辑的 Blender 房间。',
+      heroActions: ['查看迭代过程 ↓', '技术报告 ↗', '项目海报'],
       affils: '<sup>1</sup>北京邮电大学人工智能学院 &nbsp;&middot;&nbsp; <sup>2</sup>中国电信人工智能有限公司（TeleAI） &nbsp;&middot;&nbsp; <sup>*</sup>共同第一作者 &nbsp;<sup>&dagger;</sup>项目负责人 &nbsp;<sup>&ddagger;</sup>通讯作者',
       webglTitle: 'WebGL 实时三维因子空间',
       webglModes: ['96 个机位', '聚焦 4 弱格', '3×3 移位网格'],
@@ -5048,15 +5075,15 @@ ls scripts/    <span class="cm"># Allocation, evaluation &amp; loop runners</spa
         '学术荣誉与研究范围'
       ],
       secTitles: [
-        '两条协同闭环，一套锁定规则',
-        '同样 72 条预算，定向合成显著优于均匀采样',
+        '哪些样本能让模型进步？',
+        '同样生成 72 条样本，定向补充改善了四个弱视角',
         '不动目标姿态，只修画面里的三维瑕疵',
         '样本全部合格，不等于模型就能安全升级',
         '关键术语一页读懂',
         '学术展示与扩展研究'
       ],
       secLeads: [
-        '可编程三维引擎让相机角度与物体位置完全透明，但更难的是：模型出错后究竟该补什么数据，以及训完的新模型敢不敢放心替换旧版本？点击下方任意步骤，查看“数据进化闭环”与“模型准入闭环”如何各司其职。',
+        '五间房展示了训练样本怎样生成。要检验补数据的策略，我们在技术报告中用另一项任务做了对照实验。以物体视角编辑为例，内环检查并修复样本，外环评估训练后的模型，再把仍然出错的视角交回内环补充数据。',
         '两组实验共享完全相同的 6 个训练物体、72 条生成预算、初始权重和 2,700 步微调配置（3 个随机种子 42/43/44）。把预算集中投向诊断出的 4 个最弱视角后，目标区域大幅提分，同时也如实呈现非目标视角的轻微权衡。',
         '遇到遮挡或光照瑕疵时，DataEvolver 不靠图像模型瞎补像素，也不直接一扔了之：由本地视觉大模型指出具体问题，再在三维软件里只挪动无关摆件或微调灯光，目标物体与指定相机位姿全程锁定不变。',
         '哪怕每一条合成样本都通过检查、目标区域误差也大幅下降，微调仍可能误伤原本表现良好的区域。用下方真实实验预设或拖动三条规则滑块，直观体验“放行（Promote）”与“回滚（Rollback）”的边界。',
@@ -5137,9 +5164,9 @@ ls scripts/    <span class="cm"># Allocation, evaluation &amp; loop runners</spa
         '放行（Promote）会将新权重提交为下一轮参考模型；回滚（Rollback）则丢弃候选模型、保留原版。',
         'VGGT 用于训练前排查弱视角，OriAnyV2 用于训练后裁判准入，避免同一评估器自评自夸。'
       ],
-      recogDates: ['KDD 2026 · 口头报告', '智源大会 2026 · 海报', '技术报告附录 · 扩展研究'],
+      recogDates: ['KDD 2026 · Workshop', '智源大会 2026 · 海报', '技术报告附录 · 扩展研究'],
       recogTitles: [
-        'AIDataSci 2026 研讨会（KDD 2026 口头报告）',
+        'AIDataSci 2026 研讨会（Oral 录用）',
         '2026 北京智源大会「Agent for Science」竞赛',
         '早期固定机位物体旋转与多论文通用三维布局研究'
       ],
@@ -5327,7 +5354,7 @@ ls scripts/    <span class="cm"># Allocation, evaluation &amp; loop runners</spa
     };
 
     // Snapshot English originals
-    EN_SNAP.title = document.title;
+    EN_SNAP.title = 'DataEvolver — Let Your Data Build and Improve Itself';
     Object.entries(els).forEach(([k, v]) => {
       if (Array.isArray(v)) EN_SNAP[k] = v.map((el) => el.innerHTML);
       else if (v) EN_SNAP[k] = v.innerHTML;
@@ -5370,7 +5397,7 @@ ls scripts/    <span class="cm"># Allocation, evaluation &amp; loop runners</spa
         setText(els.navCta, ZH.navCta);
         els.rulerTips.forEach((el, i) => setText(el, ZH.rulerTips[i]));
         els.heroPills.forEach((el, i) => setHtml(el, ZH.heroPills[i]));
-        setText(els.h1, ZH.h1);
+        setHtml(els.h1, ZH.h1);
         setHtml(els.heroSub, ZH.heroSub);
         els.heroActions.forEach((el, i) => setText(el, ZH.heroActions[i]));
         setHtml(els.affils, ZH.affils);
@@ -5486,8 +5513,9 @@ ls scripts/    <span class="cm"># Allocation, evaluation &amp; loop runners</spa
 
     langBtn.addEventListener('click', () => applyLang(currentLang === 'en' ? 'zh' : 'en'));
     document.addEventListener('keydown', (e) => {
-      const tag = (document.activeElement && document.activeElement.tagName) || '';
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) return;
+      if (document.querySelector('.room-dialog[open]')) return;
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key.toLowerCase() === 'l') applyLang(currentLang === 'en' ? 'zh' : 'en');
     });
@@ -5495,13 +5523,14 @@ ls scripts/    <span class="cm"># Allocation, evaluation &amp; loop runners</spa
     try {
       const savedLang = localStorage.getItem('de-lang');
       const defLang = htmlEl.getAttribute('data-default-lang');
-      if (defLang === 'zh' && savedLang !== 'en') applyLang('zh');
-      else if (savedLang === 'zh') applyLang('zh');
+      if (defLang === 'zh') applyLang('zh');
+      else if (savedLang === 'zh' && !location.pathname.endsWith('/index.html')) applyLang('zh');
     } catch (_) {
       if (htmlEl.getAttribute('data-default-lang') === 'zh') applyLang('zh');
     }
   })();
 })();
 </script>
+<script src="interiors.js"></script>
 </body>
 </html>
